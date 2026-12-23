@@ -46,6 +46,7 @@
 ```bash
 pip install -r requirements.txt
 python app.py                                  # http://127.0.0.1:8000
+streamlit run streamlit_app.py                 # 인터넷 배포용 화면
 python agent.py "보낸 사람" "제목" "본문"      # 터미널에서 한 통만
 python -m pytest -q                            # LLM을 부르지 않는 검사
 python evaluate.py route dev v2                # 분류 채점 (rule, v0, v1, v2)
@@ -66,6 +67,7 @@ python evaluate.py handle blind                # 처리 결과 채점
 | `data/blind2_review.csv` | 160건 중 사람이 정답을 검수할 57건 |
 | `compare.py` | 블라인드 200건에서 두 버전 비교 (LLM을 부르지 않음) |
 | `evaluate.py`, `results/` | 채점 코드와 측정 기록. OpenAI 결과는 파일 이름 끝에 모델 이름 |
-| `app.py`, `index.html` | 데모 화면 |
+| `app.py`, `index.html` | 데모 화면 (내 PC에서 실행) |
+| `streamlit_app.py` | 인터넷 배포용 데모 화면. 사용 횟수 제한이 있다 |
 
 회고는 [REPORT.md 7절](REPORT.md#7-회고)에 있습니다.
