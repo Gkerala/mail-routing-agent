@@ -25,6 +25,12 @@
   meter { width: 100%; height: 16px; }
   ul { margin: 4px 0; padding-left: 20px; } p { margin: 4px 0; white-space: pre-wrap; overflow-wrap: anywhere; } li { overflow-wrap: anywhere; }
   blockquote { margin: 6px 0; padding: 6px 12px; background: var(--soft); border-radius: 6px; font-size: .92rem; overflow-wrap: anywhere; }
+  #log { display: grid; gap: 8px; margin: 8px 0; }
+  .me, .bot { padding: 8px 12px; border-radius: 10px; margin: 0; }
+  .me { background: #1f5fbf; color: #fff; justify-self: end; max-width: 85%; }
+  .bot { background: var(--soft); }
+  .bot .draft { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; }
+  .chat { display: flex; gap: 6px; } .chat input { flex: 1; min-width: 0; }
 </style>
 <h1>메일함 정리 라우팅 에이전트</h1>
 <p class="mute">메일이 어느 범주에 속하는지 먼저 고르고, 고른 범주에 맞는 방식으로 처리합니다. 애매한 메일은 처리하지 않고 사람에게 넘깁니다.</p>
@@ -56,7 +62,40 @@ for (const [name, ...v] of SAMPLES) {
   b.onclick = () => ["sender", "subject", "body"].forEach((k, i) => $(k).value = v[i]);
   $("samples").append(b);
 }
-function show(d) {
+const TURNS = 10;
+const post = async (url, data) => {
+  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+  if (!r.ok) throw new Error(r.status === 422 ? "빈칸이거나 너무 깁니다(본문 5,000자, 대화 500자까지)." : `서버 오류(${r.status})`);
+  return r.json();
+};
+// 답장 초안을 대화로 고친다. 대화는 이 화면에만 있고 새 메일을 처리하면 사라진다
+function chat(mail, draft) {
+  const log = el("div"), form = el("form", null, "chat"), box = el("input"), send = el("button", "보내기"), requests = [];
+  log.id = "log"; box.maxLength = 500; box.required = true; box.placeholder = "예: 더 정중하게 바꿔 줘";
+  box.setAttribute("aria-label", "초안에 대해 이어서 말하기");
+  form.append(box, send);
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const text = box.value.trim();
+    if (!text) return;
+    const bot = el("div", "고치는 중입니다.", "bot");
+    log.append(el("p", text, "me"), bot); box.value = ""; box.disabled = send.disabled = true;
+    try {
+      const d = await post("/api/revise", { ...mail, draft, requests: [...requests, text] });
+      if (d.problem) throw new Error(d.problem);
+      requests.push(text);
+      const changed = d.draft !== draft; draft = d.draft;
+      bot.replaceChildren(el("p", d.note));
+      if (changed) bot.append(el("p", draft, "draft"));
+      if (d.need_check.length) bot.append(el("p", "보내기 전에 채울 것: " + d.need_check.join(", "), "mute"));
+    } catch (err) { bot.textContent = "초안을 바꾸지 않았습니다. " + err.message; }
+    const full = requests.length >= TURNS;
+    box.disabled = send.disabled = full;
+    if (full) box.placeholder = `한 메일에 ${TURNS}번까지 고칠 수 있습니다`; else box.focus();
+  };
+  out.append(el("h2", "초안에 대해 이어서 말하기"), log, form);
+}
+function show(d, mail) {
   const status = el("div", d.handoff ? "사람에게 넘김: 처리하지 않았습니다" : "자동 처리: " + DONE[d.route], "status" + (d.handoff ? " handoff" : ""));
   status.style.setProperty("--c", COLOR[d.route]);
   const m = el("meter"); m.max = 1; m.value = d.confidence; m.setAttribute("aria-label", "확신도");
@@ -72,15 +111,14 @@ function show(d) {
     else out.append(el("p", v ?? "메일에 없음"));
   }
   if (d.result.quotes) { out.append(el("h2", "근거로 쓴 원문")); d.result.quotes.forEach(q => out.append(el("blockquote", q))); }
+  if (d.result.draft) chat(mail, d.result.draft);
 }
 $("f").onsubmit = async e => {
   e.preventDefault(); $("go").disabled = true;
   out.replaceChildren(el("p", "처리하는 중입니다. 보통 몇 초, 길면 30초쯤 걸립니다.", "mute"));
   try {
-    const r = await fetch("/api/route", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ sender: $("sender").value, subject: $("subject").value, body: $("body").value }) });
-    if (!r.ok) throw new Error(r.status === 422 ? "본문을 1~5,000자로 넣어 주세요." : `서버 오류(${r.status})`);
-    show(await r.json());
+    const mail = { sender: $("sender").value, subject: $("subject").value, body: $("body").value };
+    show(await post("/api/route", mail), mail);
   } catch (err) { out.replaceChildren(el("p", "실패: " + err.message)); }
   finally { $("go").disabled = false; }
 };

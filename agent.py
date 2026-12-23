@@ -72,6 +72,12 @@ class Spam(BaseModel):
     quotes: list[str] = Field(min_length=1)
 
 
+class Revision(BaseModel):
+    draft: str = Field(min_length=1)
+    need_check: list[str]
+    note: str = Field(min_length=1)
+
+
 OUTPUT = {"reply_needed": Reply, "action_needed": Action, "reading": Reading, "spam_suspect": Spam}
 
 
@@ -110,11 +116,11 @@ def account(exe: str) -> str:
     return email.split("@")[0].lower()
 
 
-def prompt(mail: str) -> str:
-    return f"<mail>\n{mail}\n</mail>\n\n{ONLY_MAIL}"
+def prompt(mail: str, extra: str = "") -> str:
+    return f"<mail>\n{mail}\n</mail>\n\n{ONLY_MAIL}{extra}"
 
 
-def ask_claude(guide: Path, mail: str) -> str:
+def ask_claude(guide: Path, mail: str, extra: str = "") -> str:
     exe = shutil.which("claude")
     if not exe:
         raise LLMError("claude 명령을 찾지 못했습니다. Claude Code를 설치하고 로그인하세요.")
@@ -122,33 +128,33 @@ def ask_claude(guide: Path, mail: str) -> str:
            "--strict-mcp-config", "--no-session-persistence"]
     me = account(exe)
     try:
-        p = subprocess.run(cmd, input=prompt(mail), capture_output=True, text=True, encoding="utf-8",
+        p = subprocess.run(cmd, input=prompt(mail, extra), capture_output=True, text=True, encoding="utf-8",
                            cwd=tempfile.gettempdir(), timeout=180, env={**os.environ, **CLI_ENV})
     except subprocess.TimeoutExpired as e:
         raise LLMError("시간 초과") from e
-    if me and me in p.stdout.lower() and me not in mail.lower():
+    if me and me in p.stdout.lower() and me not in (mail + extra).lower():
         raise LLMError("응답에 로그인 계정 정보가 섞임")
     return p.stdout or p.stderr
 
 
-def ask_openai(guide: Path, mail: str) -> str:
+def ask_openai(guide: Path, mail: str, extra: str = "") -> str:
     from openai import OpenAI, OpenAIError
     try:
         return OpenAI(timeout=60).responses.create(
             model=MODELS["openai"], store=False,
-            instructions=guide.read_text(encoding="utf-8"), input=prompt(mail)).output_text
+            instructions=guide.read_text(encoding="utf-8"), input=prompt(mail, extra)).output_text
     except OpenAIError as e:
         # 오류 원문에는 키 일부가 들어갈 수 있어 종류만 남긴다
         raise LLMError(f"OpenAI 호출 실패({type(e).__name__}). OPENAI_API_KEY를 확인하세요.") from e
 
 
-def ask(guide: Path, mail: str, schema: type[BaseModel]) -> BaseModel:
+def ask(guide: Path, mail: str, schema: type[BaseModel], extra: str = "") -> BaseModel:
     """LLM을 부르고 JSON을 검증한다. 실패하거나 형식이 틀리면 두 번까지 다시 묻는다."""
     call = {"claude": ask_claude, "openai": ask_openai}[LLM]
     error = ""
     for _ in range(3):
         try:
-            text = call(guide, mail)
+            text = call(guide, mail, extra)
             m = re.search(r"\{.*\}", text, re.S)
             if m:
                 return schema.model_validate_json(m.group(0))
@@ -239,6 +245,21 @@ GRAPH = build()
 
 def run(sender: str, subject: str, body: str) -> dict:
     return GRAPH.invoke({"sender": sender, "subject": subject, "body": body})
+
+
+def revise(mail: str, draft: str, requests: list[str]) -> dict:
+    """답장 초안을 대화로 고친다. problem이 있으면 초안을 바꾸지 않는다. 대화는 저장하지 않는다."""
+    # 메일이나 요청이 태그를 흉내 내어 다른 칸인 척하지 못하게 지운다
+    mail, draft, *requests = [re.sub(r"</?(mail|draft|requests)>", "", t, flags=re.I) for t in (mail, draft, *requests)]
+    asked = "\n".join(f"{i}) {r}" for i, r in enumerate(requests, 1))
+    extra = f"\n\n<draft>\n{draft}\n</draft>\n\n<requests>\n{asked}\n</requests>"
+    try:
+        new = ask(HERE / "handlers" / "reply_revise.md", mail, Revision, extra).model_dump()
+    except LLMError as e:
+        return {"problem": f"처리 실패: {e}"}
+    written = {"draft": new["draft"], "need_check": new["need_check"], "quotes": []}
+    found = problems("reply_needed", written, "\n".join([mail, *requests]))
+    return {"problem": "; ".join(found)} if found else {**new, "problem": ""}
 
 
 if __name__ == "__main__":
