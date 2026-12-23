@@ -1,7 +1,7 @@
 """메일함 정리 라우팅 에이전트: classify → gate → (범주별 처리 → check) 또는 handoff.
 
 사용: python agent.py "보낸 사람" "제목" "본문"
-LLM은 환경변수 LLM으로 고른다: claude(기본, Claude Code CLI) 또는 openai(OPENAI_API_KEY 필요).
+LLM은 환경변수 LLM으로 고른다: openai(기본, OPENAI_API_KEY 필요) 또는 claude(Claude Code CLI).
 어느 쪽이든 도구를 주지 않아서 메일 속 지시문이 실행될 길이 없다.
 """
 from __future__ import annotations
@@ -24,7 +24,7 @@ from pydantic import BaseModel, Field, ValidationError
 HERE = Path(__file__).parent
 load_dotenv(HERE / ".env")
 MODELS = {"claude": "sonnet", "openai": "gpt-6-luna"}
-LLM = os.environ.get("LLM", "claude")
+LLM = os.environ.get("LLM", "openai")
 if LLM not in MODELS:
     raise SystemExit(f"LLM은 {' 또는 '.join(MODELS)}여야 합니다: {LLM}")
 # 모델마다 확신도를 매기는 버릇이 달라 기준도 따로 둔다. 둘 다 조정용(dev)만 보고 정했다.

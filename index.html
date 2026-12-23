@@ -75,7 +75,7 @@ function show(d) {
 }
 $("f").onsubmit = async e => {
   e.preventDefault(); $("go").disabled = true;
-  out.replaceChildren(el("p", "처리하는 중입니다. 10~30초쯤 걸립니다.", "mute"));
+  out.replaceChildren(el("p", "처리하는 중입니다. 보통 몇 초, 길면 30초쯤 걸립니다.", "mute"));
   try {
     const r = await fetch("/api/route", { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ sender: $("sender").value, subject: $("subject").value, body: $("body").value }) });

@@ -3,7 +3,7 @@
 사용: python evaluate.py route {dev|holdout} {rule|v0|v1|v2}   라우터와 넘기기 채점
       python evaluate.py sweep {rule|v0|v1|v2}              조정용에서 넘기기 기준값 비교
       python evaluate.py handle {dev|holdout|blind|blind2}         범주별 처리 결과 채점(전체 그래프 실행)
-환경변수 LLM=openai를 주면 OpenAI로 잰다(결과 파일 이름에 모델 이름이 붙는다).
+기본은 OpenAI(결과 파일 이름에 모델 이름이 붙는다). 환경변수 LLM=claude를 주면 Claude로 잰다.
 """
 import json
 import sys
