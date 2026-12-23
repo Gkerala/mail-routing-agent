@@ -12,7 +12,7 @@ st.secrets.load_if_toml_exists()  # 배포 설정에 넣은 키를 환경변수�
 
 import agent  # noqa: E402  (키를 올린 뒤에 불러야 LLM 설정이 반영된다)
 
-PER_VISIT, PER_DAY, TURNS = 20, 200, 10
+PER_VISIT, PER_DAY, TURNS = 20, 50, 10
 DONE = {"reply_needed": "답장 초안을 썼습니다", "action_needed": "할 일로 바꿨습니다",
         "reading": "세 줄로 요약했습니다", "spam_suspect": "위험 신호를 정리했습니다"}
 FIELD = {"questions": "상대가 물은 것", "draft": "답장 초안", "need_check": "보내기 전에 채울 것", "todo": "할 일", "due": "기한",

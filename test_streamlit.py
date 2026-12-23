@@ -53,3 +53,14 @@ def test_usage_limit_stops_calls(page):
     submit(page)
     submit(page)
     assert len(page.calls) == 1 and "한도" in page.error[0].value
+
+
+def test_daily_limit_is_shared_by_visitors(page):
+    page.button[0].click().run()
+    for _ in range(50):
+        page.session_state["used"] = 0  # 매번 새로 접속한 것처럼
+        submit(page)
+    assert len(page.calls) == 50 and not page.error
+    page.session_state["used"] = 0
+    submit(page)
+    assert len(page.calls) == 50 and "한도" in page.error[0].value
