@@ -2,7 +2,7 @@
 
 사용: python evaluate.py route {dev|holdout} {rule|v0|v1|v2}   라우터와 넘기기 채점
       python evaluate.py sweep {rule|v0|v1|v2}              조정용에서 넘기기 기준값 비교
-      python evaluate.py handle {dev|holdout|blind}         범주별 처리 결과 채점(전체 그래프 실행)
+      python evaluate.py handle {dev|holdout|blind|blind2}         범주별 처리 결과 채점(전체 그래프 실행)
 환경변수 LLM=openai를 주면 OpenAI로 잰다(결과 파일 이름에 모델 이름이 붙는다).
 """
 import json
@@ -26,7 +26,7 @@ RULES = [("spam_suspect", ("당첨", "긴급", "비밀번호", "계좌", "환급
 
 
 def load(split: str) -> pd.DataFrame:
-    name = "blind.csv" if split == "blind" else "evalset.csv"
+    name = f"{split}.csv" if split.startswith("blind") else "evalset.csv"
     df = pd.read_csv(HERE / "data" / name, keep_default_na=False)
     return df[df.split == split].reset_index(drop=True)
 
@@ -121,7 +121,7 @@ def main() -> None:
             df = pd.read_csv(HERE / "results" / f"route_dev_{router}{TAG}.csv", keep_default_na=False)
             for t in (0.0, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95):
                 print(gate_line(df, t))
-        case ["handle", ("dev" | "holdout" | "blind") as split]:
+        case ["handle", ("dev" | "holdout" | "blind" | "blind2") as split]:
             handle(split)
         case _:
             sys.exit(__doc__)
