@@ -17,16 +17,18 @@
 
 ![자동으로 처리한 화면](images/demo_auto.png)
 
-## 결과 (holdout 26건)
+## 결과 (블라인드 40건)
 
-| 라우터 | 정확도 | macro F1 | 넘겨야 할 6건 중 넘김 |
-|---|---|---|---|
-| 키워드 규칙 | 0.609 | 0.581 | 4 |
-| LLM v0 (Claude) | 0.913 | 0.867 | 2 |
-| **LLM v1 (Claude, 기본)** | **0.957** | **0.942** | **6** |
-| LLM v1 (OpenAI `gpt-4.1`) | 1.000 | 1.000 | 5 |
+지침을 모르는 별도 AI 에이전트가 새로 쓴 메일로, 설정을 고정한 뒤 한 번만 쟀습니다.
 
-정확도는 정답 범주가 분명한 23건으로 계산했습니다. 처리 결과까지 채점하면 26건 중 Claude 24건, OpenAI 18건 통과입니다. 평가셋이 작고 지어낸 메일이라 실제 메일함에서는 다를 수 있습니다. 자세한 내용과 한계는 [REPORT.md](REPORT.md)에 있습니다.
+| 버전 | 분류 정확도 (36건) | 넘겨야 할 8건 중 넘김 | 잘못 넘김 | 처리 결과까지 통과 |
+|---|---|---|---|---|
+| Claude Sonnet, 지침 v2 (기본) | 1.000 | 8 | 0 | **40/40** |
+| OpenAI `gpt-6-luna`, 지침 v2 | 1.000 | 8 | 0 | 38/40 |
+| Claude Sonnet, 지침 v1 | 1.000 | 8 | 1 | 38/40 |
+| OpenAI `gpt-4.1`, 지침 v1 | 0.972 | 8 | 4 | 33/40 |
+
+2건 차이로 어느 모델이 낫다고 말하기는 어렵습니다. 메일은 모두 AI가 지어냈으므로 실제 메일함에서는 다를 수 있습니다. 키워드 규칙과의 비교, 고친 과정, 한계는 [REPORT.md](REPORT.md)에 있습니다.
 
 ## 실행
 
@@ -44,8 +46,8 @@ pip install -r requirements.txt
 python app.py                                  # http://127.0.0.1:8000
 python agent.py "보낸 사람" "제목" "본문"      # 터미널에서 한 통만
 python -m pytest -q                            # LLM을 부르지 않는 검사
-python evaluate.py route holdout v1            # 분류 채점 (rule, v0, v1)
-python evaluate.py handle holdout              # 처리 결과 채점
+python evaluate.py route dev v2                # 분류 채점 (rule, v0, v1, v2)
+python evaluate.py handle blind                # 처리 결과 채점
 ```
 
 넣은 메일은 고른 LLM 회사(Anthropic 또는 OpenAI)로 전송됩니다. Claude 버전에서는 Claude Code가 로그인한 이메일도 함께 붙이므로, 응답에 계정 이름이 섞이면 코드가 버리고 다시 묻습니다. 남의 개인 정보가 든 메일은 넣지 마세요.
@@ -55,10 +57,11 @@ python evaluate.py handle holdout              # 처리 결과 채점
 | 위치 | 내용 |
 |---|---|
 | `agent.py` | LangGraph 그래프, 넘기기 기준, 원문 대조 |
-| `guides/` | 라우터 지침 v0, v1 |
+| `guides/` | 라우터 지침 v0, v1, v2(현재) |
 | `handlers/` | 범주별 처리 지침. 고른 범주의 파일 하나만 프롬프트에 들어간다 |
 | `data/evalset.csv` | 평가셋 52건 (조정용 26, holdout 26). 모두 지어낸 메일 |
-| `evaluate.py`, `results/` | 채점 코드와 측정 기록. OpenAI 결과는 파일 이름 끝에 `_openai` |
+| `data/blind.csv` | 블라인드 평가셋 40건 |
+| `evaluate.py`, `results/` | 채점 코드와 측정 기록. OpenAI 결과는 파일 이름 끝에 모델 이름 |
 | `app.py`, `index.html` | 데모 화면 |
 
 회고는 [REPORT.md 7절](REPORT.md#7-회고)에 있습니다.

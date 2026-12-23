@@ -1,8 +1,8 @@
 """평가셋 채점.
 
-사용: python evaluate.py route {dev|holdout} {rule|v0|v1}   라우터와 넘기기 채점
-      python evaluate.py sweep {rule|v0|v1}                 조정용에서 넘기기 기준값 비교
-      python evaluate.py handle {dev|holdout}               범주별 처리 결과 채점(전체 그래프 실행)
+사용: python evaluate.py route {dev|holdout} {rule|v0|v1|v2}   라우터와 넘기기 채점
+      python evaluate.py sweep {rule|v0|v1|v2}              조정용에서 넘기기 기준값 비교
+      python evaluate.py handle {dev|holdout|blind}         범주별 처리 결과 채점(전체 그래프 실행)
 환경변수 LLM=openai를 주면 OpenAI로 잰다(결과 파일 이름에 모델 이름이 붙는다).
 """
 import json
