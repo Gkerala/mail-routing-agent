@@ -331,6 +331,8 @@ FastAPI 서버(`app.py`)와 HTML 한 장(`index.html`)으로 만들었습니다.
 
 ### 인터넷 배포용 화면
 
+주소: https://mail-routing-agent.streamlit.app
+
 설치 없이 써 볼 수 있도록 Streamlit Community Cloud에 올리는 화면(`streamlit_app.py`)을 따로 만들었습니다. 분류, 처리, 대화는 같은 `agent.py`를 쓰므로 판단 방식은 위 화면과 같습니다.
 
 - **횟수를 제한합니다.** 누가 쓰든 배포한 사람의 API 키로 요금이 나가므로 한 번 접속에 20번, 하루 전체 50번까지만 실행합니다. 새로 접속하면 20번이 다시 생기고, 앱이 다시 켜지면 하루 횟수도 0부터 셉니다. 그래서 OpenAI 쪽 지출 한도도 함께 걸어야 합니다.
