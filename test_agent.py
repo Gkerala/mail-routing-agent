@@ -118,3 +118,11 @@ def test_app(monkeypatch):
     assert client.post("/api/route", json={**MAIL, "body": " "}).status_code == 422
     assert client.post("/api/route", json={**MAIL, "body": "가" * 5001}).status_code == 422
     assert client.get("/", headers={"host": "evil.example"}).status_code == 400
+
+
+def test_compare_excuses_only_missing_spam_word():
+    import compare
+    assert compare.spam_word_only("빠짐: 피싱|사기|사칭|스팸")
+    assert not compare.spam_word_only("빠짐: 카드|비밀번호")
+    assert not compare.spam_word_only("금지: 스팸")
+    assert compare.sign_p(6, 0) < 0.05 < compare.sign_p(5, 0)
