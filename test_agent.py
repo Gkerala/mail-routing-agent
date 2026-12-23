@@ -126,3 +126,12 @@ def test_compare_excuses_only_missing_spam_word():
     assert not compare.spam_word_only("빠짐: 카드|비밀번호")
     assert not compare.spam_word_only("금지: 스팸")
     assert compare.sign_p(6, 0) < 0.05 < compare.sign_p(5, 0)
+
+
+def test_saved_demo_matches_page_and_model():
+    """GitHub Pages용 저장 결과가 화면의 예시, 현재 모델과 어긋나지 않는지 확인한다."""
+    import json
+    saved = json.loads((agent.HERE / "demo.json").read_text(encoding="utf-8"))
+    page = (agent.HERE / "index.html").read_text(encoding="utf-8")
+    assert len(saved) == 5 and all(f'["{name}", ' in page for name in saved)
+    assert {d["model"] for d in saved.values()} == {agent.MODELS["openai"]}

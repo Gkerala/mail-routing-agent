@@ -15,6 +15,8 @@
 
 메일을 보내거나 지우지 않습니다. 결과를 화면에 보여 주기만 합니다.
 
+**데모:** https://gkerala.github.io/mail-routing-agent/ (예시 메일 5개를 OpenAI 버전으로 실행해 저장한 결과. 새 메일을 넣어 보려면 아래처럼 직접 실행)
+
 ![자동으로 처리한 화면](images/demo_auto.png)
 
 ## 결과 (블라인드 200건)
@@ -63,5 +65,6 @@ python evaluate.py handle blind                # 처리 결과 채점
 | `compare.py` | 블라인드 200건에서 두 버전 비교 (LLM을 부르지 않음) |
 | `evaluate.py`, `results/` | 채점 코드와 측정 기록. OpenAI 결과는 파일 이름 끝에 모델 이름 |
 | `app.py`, `index.html` | 데모 화면 |
+| `demo.json` | GitHub Pages 데모가 보여 주는 저장된 결과. 모델이나 지침을 바꾸면 다시 만들어야 함 |
 
 회고는 [REPORT.md 7절](REPORT.md#7-회고)에 있습니다.
