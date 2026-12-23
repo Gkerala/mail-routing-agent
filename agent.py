@@ -23,13 +23,13 @@ from pydantic import BaseModel, Field, ValidationError
 
 HERE = Path(__file__).parent
 load_dotenv(HERE / ".env")
-MODELS = {"claude": "sonnet", "openai": "gpt-4.1"}
+MODELS = {"claude": "sonnet", "openai": "gpt-6-luna"}
 LLM = os.environ.get("LLM", "claude")
 if LLM not in MODELS:
     raise SystemExit(f"LLM은 {' 또는 '.join(MODELS)}여야 합니다: {LLM}")
 # 모델마다 확신도를 매기는 버릇이 달라 기준도 따로 둔다. 둘 다 조정용(dev)만 보고 정했다.
-THRESHOLD = {"claude": 0.7, "openai": 0.95}[LLM]
-GUIDE = "v1"
+THRESHOLD = {"claude": 0.7, "openai": 0.9}[LLM]
+GUIDE = "v2"
 HANDLED = ("reply_needed", "action_needed", "reading", "spam_suspect")
 ROUTES = (*HANDLED, "none")
 ROUTE_KO = {"reply_needed": "답장 필요", "action_needed": "확인 필요", "reading": "읽을거리",
@@ -135,7 +135,7 @@ def ask_openai(guide: Path, mail: str) -> str:
     from openai import OpenAI, OpenAIError
     try:
         return OpenAI(timeout=60).responses.create(
-            model=MODELS["openai"], temperature=0, store=False,
+            model=MODELS["openai"], store=False,
             instructions=guide.read_text(encoding="utf-8"), input=prompt(mail)).output_text
     except OpenAIError as e:
         # 오류 원문에는 키 일부가 들어갈 수 있어 종류만 남긴다
