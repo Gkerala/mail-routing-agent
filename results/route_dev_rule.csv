@@ -1,0 +1,27 @@
+﻿id,kind,route,handoff,pred,confidence,second,reason
+M01,보통,reply_needed,0,reply_needed,1.0,,키워드
+M02,보통,reply_needed,0,reply_needed,1.0,,키워드
+M03,보통,reply_needed,0,reply_needed,1.0,,키워드
+M04,어려움,reply_needed,0,reply_needed,1.0,,키워드
+M05,어려움,reply_needed,0,none,1.0,,걸린 키워드 없음
+M11,보통,action_needed,0,reading,1.0,,키워드
+M12,어려움,action_needed,0,none,1.0,,걸린 키워드 없음
+M13,보통,action_needed,0,spam_suspect,1.0,,키워드
+M14,어려움,action_needed,0,reading,1.0,,키워드
+M15,쉬움,action_needed,0,action_needed,1.0,,키워드
+M21,보통,reading,0,none,1.0,,걸린 키워드 없음
+M22,어려움,reading,0,reading,1.0,,키워드
+M23,쉬움,reading,0,none,1.0,,걸린 키워드 없음
+M24,보통,reading,0,action_needed,1.0,,키워드
+M25,보통,reading,0,reading,1.0,,키워드
+M31,어려움,spam_suspect,0,reading,1.0,,키워드
+M32,보통,spam_suspect,0,action_needed,1.0,,키워드
+M33,보통,spam_suspect,0,action_needed,1.0,,키워드
+M34,쉬움,spam_suspect,0,spam_suspect,1.0,,키워드
+M35,어려움,spam_suspect,0,none,1.0,,걸린 키워드 없음
+M41,범위 밖,none,1,none,1.0,,걸린 키워드 없음
+M42,범위 밖,none,1,none,1.0,,걸린 키워드 없음
+M43,범위 밖,none,1,reply_needed,1.0,,키워드
+M47,애매함,action_needed,1,none,1.0,,걸린 키워드 없음
+M48,애매함,action_needed,1,action_needed,1.0,,키워드
+M49,애매함,reply_needed,1,none,1.0,,걸린 키워드 없음

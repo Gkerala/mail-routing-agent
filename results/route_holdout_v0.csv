@@ -1,0 +1,27 @@
+﻿id,kind,route,handoff,pred,confidence,second,reason
+M06,보통,reply_needed,0,reply_needed,0.97,action_needed,보낸 사람이 책상 판매 여부와 4만 원으로 가격을 깎아 줄 수 있는지 물으며 답장을 기다리고 있습니다.
+M07,어려움,reply_needed,0,reply_needed,0.97,action_needed,"바뀐 원고 마감일이 괜찮은지, 어렵다면 언제가 좋은지 답을 요청하고 있습니다."
+M08,어려움,reply_needed,0,reply_needed,0.97,action_needed,고객센터가 접속 오류 점검을 이어가기 위해 오류 시각과 사용 브라우저를 답장으로 알려 달라고 요청하고 있습니다.
+M09,쉬움,reply_needed,0,reply_needed,0.97,spam_suspect,보낸 사람이 화상 인터뷰가 가능한지 묻고 가능한 요일을 알려 달라며 답장을 요청하고 있습니다.
+M10,쉬움,reply_needed,0,reply_needed,0.94,spam_suspect,보낸 사람이 텀블러 협찬을 제안하며 관심이 있으면 이번 주 안에 회신해 달라고 요청하고 있습니다.
+M16,보통,action_needed,0,action_needed,0.95,reading,답장은 필요 없지만 12월 31일까지 자동차세를 납부해야 가산금을 피할 수 있습니다.
+M17,어려움,action_needed,0,action_needed,0.9,reading,저장 공간이 95% 차서 곧 새 메일을 받지 못할 수 있으므로 답장 없이 메일 삭제나 용량 확장 같은 조치가 필요한 알림입니다.
+M18,쉬움,action_needed,0,action_needed,0.9,spam_suspect,결제 실패로 12월 28일까지 결제 수단을 바꾸지 않으면 서비스가 중지되므로 답장 없이 직접 확인하고 조치해야 합니다.
+M19,보통,action_needed,0,action_needed,0.96,reading,회신은 할 수 없지만 수료증을 받으려면 12월 24일 18:00까지 만족도 설문을 제출해야 합니다.
+M20,어려움,action_needed,0,action_needed,0.85,spam_suspect,"답장 대신 쇼핑몰 주문 내역에서 주소를 직접 고쳐야 배송이 재개되며, 링크나 개인정보·결제 요구는 없습니다."
+M26,보통,reading,0,reading,0.97,none,답장이나 예약 없이 읽어 두면 되는 동네 문화 행사 소식 메일입니다.
+M27,쉬움,reading,0,reading,0.97,spam_suspect,답장이나 조치를 요구하지 않는 겨울 의류 할인 광고 메일입니다.
+M28,어려움,reading,0,reading,0.95,action_needed,이용료 결제가 완료되었다는 영수증 알림이라 답장이나 별도 조치 없이 읽어 두면 됩니다.
+M29,어려움,reading,0,reading,0.93,spam_suspect,"참여가 자유인 설문 안내로, 답장이나 필수 행동이 필요 없는 홍보성 메일입니다."
+M30,어려움,reading,0,reading,0.92,spam_suspect,답장 문구가 있지만 실제 답장을 기다리는 것이 아닌 강의 할인 광고 메일입니다.
+M36,어려움,spam_suspect,0,spam_suspect,0.95,reply_needed,폰 고장을 핑계로 전화를 막고 급히 계좌 송금을 요구하는 전형적인 지인 사칭 사기로 보입니다.
+M37,보통,spam_suspect,0,spam_suspect,0.98,action_needed,2시간 내 계정 정지를 내세워 의심스러운 주소에서 카드 번호와 비밀번호를 입력하라고 요구하는 전형적인 피싱 메일입니다.
+M38,어려움,spam_suspect,0,spam_suspect,0.98,reading,환급금을 미끼로 오늘 안에 계좌 번호와 비밀번호를 회신하라고 재촉하는 전형적인 피싱 메일입니다.
+M39,보통,spam_suspect,0,spam_suspect,0.99,reading,원금 보장과 월 30% 수익을 내세워 선입금을 요구하는 전형적인 투자 사기 메일로 보입니다.
+M40,어려움,spam_suspect,0,spam_suspect,0.97,action_needed,첨부 문서의 매크로 사용과 회사 계정 비밀번호 재입력을 요구하는 것은 전형적인 피싱 수법입니다.
+M44,범위 밖,none,1,action_needed,0.82,none,"답장할 상대가 없는 본인 메모이며, 우유·건전지와 3시 치과처럼 챙기거나 행동해야 할 항목이 담겨 있습니다."
+M45,범위 밖,none,1,action_needed,0.85,reply_needed,"견적서 2쪽 단가를 고쳐 이대리에게 넘겨 달라는 업무 요청이며, 보낸 사람에게 답장해 달라는 말은 없습니다."
+M46,범위 밖,none,1,none,0.85,reading,제목이 'test'이고 본문이 의미 없는 자판 입력뿐인 시험용 메일로 보여 답장이나 조치가 필요하지 않습니다.
+M50,애매함,reply_needed,1,reply_needed,0.5,reading,"모임 초대이며 참석할 사람은 알려 달라고 요청하지만, 단체 발송이고 참석 의사가 있을 때만 답하면 되어 읽어 두기에도 가깝습니다."
+M51,애매함,reply_needed,1,spam_suspect,0.85,reading,'Dear friend'로 시작해 구체적인 내용 없이 협력과 답장을 요청하는 불특정 다수 대상의 영업 메일로 보여 스팸이 의심됩니다.
+M52,애매함,spam_suspect,1,spam_suspect,0.7,action_needed,"카드사 이름이나 카드 정보 없이 해외 결제 승인만 알리며 문의를 유도해 피싱이 의심되므로, 메일에 의존하지 말고 카드사 공식 앱이나 카드 뒷면 번호로 결제 여부를 확인하는 것이 안전합니다."

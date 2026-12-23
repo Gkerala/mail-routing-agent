@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메일함 정리 라우팅 에이전트</title>
+<style>
+  :root { color-scheme: light dark; --line: light-dark(#d5dae1, #3b424c); --soft: light-dark(#f4f6f8, #20252b); --mute: light-dark(#5b6572, #a3adb9); --c: #64748b; }
+  * { box-sizing: border-box; }
+  body { max-width: 1080px; margin: 0 auto; padding: 28px 20px; font: 16px/1.6 "Pretendard", "Malgun Gothic", system-ui, sans-serif; }
+  h1 { font-size: 1.5rem; margin: 0; } h2 { font-size: 1rem; margin: 18px 0 4px; }
+  .mute { color: var(--mute); font-size: .9rem; margin: 4px 0 0; }
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 22px; }
+  @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+  label { display: block; font-size: .9rem; font-weight: 600; margin-top: 12px; }
+  input, textarea { width: 100%; font: inherit; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; }
+  textarea { min-height: 170px; resize: vertical; }
+  button { font: inherit; cursor: pointer; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; background: var(--soft); color: inherit; }
+  #go { margin-top: 14px; width: 100%; padding: 11px; background: #1f5fbf; border-color: #1f5fbf; color: #fff; font-weight: 700; }
+  #go:disabled { opacity: .6; cursor: wait; }
+  #samples { display: flex; flex-wrap: wrap; gap: 6px; }
+  #out { border: 1px solid var(--line); border-radius: 12px; padding: 18px; align-self: start; min-height: 220px; }
+  .status { padding: 10px 14px; border-radius: 8px; font-weight: 700; color: #fff; background: var(--c); }
+  .status.handoff { background: #a63d00; }
+  .route { font-size: 1.3rem; font-weight: 700; margin-top: 12px; }
+  meter { width: 100%; height: 16px; }
+  ul { margin: 4px 0; padding-left: 20px; } p { margin: 4px 0; white-space: pre-wrap; overflow-wrap: anywhere; } li { overflow-wrap: anywhere; }
+  blockquote { margin: 6px 0; padding: 6px 12px; background: var(--soft); border-radius: 6px; font-size: .92rem; overflow-wrap: anywhere; }
+</style>
+<h1>메일함 정리 라우팅 에이전트</h1>
+<p class="mute">메일이 어느 범주에 속하는지 먼저 고르고, 고른 범주에 맞는 방식으로 처리합니다. 애매한 메일은 처리하지 않고 사람에게 넘깁니다.</p>
+<main>
+  <form id="f">
+    <div id="samples" aria-label="예시 메일"></div>
+    <label for="sender">보낸 사람</label><input id="sender" maxlength="200">
+    <label for="subject">제목</label><input id="subject" maxlength="300">
+    <label for="body">본문</label><textarea id="body" maxlength="5000" required></textarea>
+    <button id="go">분류하고 처리하기</button>
+  </form>
+  <section id="out" aria-live="polite"><p class="mute">왼쪽에서 예시를 고르거나 메일을 직접 넣어 보세요.</p></section>
+</main>
+<script>
+const $ = id => document.getElementById(id), out = $("out");
+const COLOR = { reply_needed: "#1f5fbf", action_needed: "#8a5a00", reading: "#1d7044", spam_suspect: "#a32036", none: "#525c69" };
+const DONE = { reply_needed: "답장 초안을 썼습니다", action_needed: "할 일로 바꿨습니다", reading: "세 줄로 요약했습니다", spam_suspect: "위험 신호를 정리했습니다" };
+const FIELD = { questions: "상대가 물은 것", draft: "답장 초안", need_check: "보내기 전에 채울 것", todo: "할 일", due: "기한", if_missed: "하지 않으면", summary: "세 줄 요약", signals: "위험 신호", advice: "이렇게 하세요" };
+const SAMPLES = [
+  ["답장 필요", "문모임 <moon@club.example>", "발표 부탁", "1월 모임에서 20분 정도 발표해 주실 수 있을까요? 주제는 자유입니다. 가능 여부를 알려 주세요."],
+  ["확인 필요", "한빛수영장 <noreply@hanbit-pool.example>", "1월 수영 강습 등록 안내", "신청하신 1월 수영 강습은 12월 29일까지 안내 창구에서 등록을 마쳐야 합니다. 등록하지 않으면 자리가 다음 대기자에게 넘어갑니다. 발신 전용 메일입니다."],
+  ["읽을거리", "동네서점 <news@bookshop.example>", "이달의 새 책", "이번 달에는 에세이 4권과 소설 2권이 들어왔습니다. 1월 3일에는 문을 열지 않습니다."],
+  ["스팸 의심", "계정보안 <alert@secure-check.example>", "[긴급] 계정 잠김", "1시간 안에 http://secure-check.example 에서 비밀번호와 카드 번호를 입력하지 않으면 계정이 삭제됩니다."],
+  ["애매함", "현우 <hw@mail.example>", "저번 건", "저번에 말한 거 그대로 하면 되지"]];
+// 메일과 LLM 결과는 모두 textContent로만 넣는다(HTML로 해석되지 않게)
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+for (const [name, ...v] of SAMPLES) {
+  const b = el("button", name); b.type = "button";
+  b.onclick = () => ["sender", "subject", "body"].forEach((k, i) => $(k).value = v[i]);
+  $("samples").append(b);
+}
+function show(d) {
+  const status = el("div", d.handoff ? "사람에게 넘김: 처리하지 않았습니다" : "자동 처리: " + DONE[d.route], "status" + (d.handoff ? " handoff" : ""));
+  status.style.setProperty("--c", COLOR[d.route]);
+  const m = el("meter"); m.max = 1; m.value = d.confidence; m.setAttribute("aria-label", "확신도");
+  out.replaceChildren(status, el("div", "고른 범주: " + d.route_ko, "route"), el("p", d.reason),
+    el("h2", `확신도 ${d.confidence.toFixed(2)} (기준 ${d.threshold.toFixed(2)})`), m);
+  if (d.second_ko) out.append(el("p", "두 번째 후보: " + d.second_ko, "mute"));
+  if (d.handoff) out.append(el("h2", "넘긴 이유"), el("p", d.handoff));
+  for (const [k, v] of Object.entries(d.result)) {
+    if (k === "quotes" || (Array.isArray(v) && !v.length)) continue;
+    out.append(el("h2", FIELD[k]));
+    if (Array.isArray(v)) { const ul = el("ul"); v.forEach(x => ul.append(el("li", x))); out.append(ul); }
+    else out.append(el("p", v ?? "메일에 없음"));
+  }
+  if (d.result.quotes) { out.append(el("h2", "근거로 쓴 원문")); d.result.quotes.forEach(q => out.append(el("blockquote", q))); }
+}
+$("f").onsubmit = async e => {
+  e.preventDefault(); $("go").disabled = true;
+  out.replaceChildren(el("p", "처리하는 중입니다. 10~30초쯤 걸립니다.", "mute"));
+  try {
+    const r = await fetch("/api/route", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sender: $("sender").value, subject: $("subject").value, body: $("body").value }) });
+    if (!r.ok) throw new Error(r.status === 422 ? "본문을 1~5,000자로 넣어 주세요." : `서버 오류(${r.status})`);
+    show(await r.json());
+  } catch (err) { out.replaceChildren(el("p", "실패: " + err.message)); }
+  finally { $("go").disabled = false; }
+};
+</script>
+</html>

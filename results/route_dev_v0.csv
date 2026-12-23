@@ -1,0 +1,27 @@
+﻿id,kind,route,handoff,pred,confidence,second,reason
+M01,보통,reply_needed,0,reply_needed,0.95,action_needed,12월 말 진로 특강의 강연 가능 여부와 강연료를 묻고 있어 보낸 사람이 답장을 기다립니다.
+M02,보통,reply_needed,0,reply_needed,0.97,action_needed,보낸 사람이 3번 문제 풀이에서 정렬을 먼저 하는 이유와 정렬 없이 푸는 방법을 물으며 답변을 기다리고 있습니다.
+M03,보통,reply_needed,0,reply_needed,0.97,action_needed,모임 날짜와 시간이 괜찮은지 물으며 내 답장을 기다리는 메일입니다.
+M04,어려움,reply_needed,0,reply_needed,0.96,action_needed,"보낸 사람이 저장소 코드를 회사 내부 도구에 써도 되는지 묻고 있어, 급하지는 않지만 답장을 기다리고 있습니다."
+M05,어려움,reply_needed,0,reply_needed,0.9,action_needed,"답이 없으면 비공개로 두겠다는 기본값이 있지만, 보낸 사람이 녹화본 공개 여부를 알려 달라고 직접 요청했습니다."
+M11,보통,action_needed,0,action_needed,0.88,reading,도서관의 자동 안내지만 연체를 피하려면 12월 26일까지 책 2권을 반납해야 합니다.
+M12,어려움,action_needed,0,action_needed,0.95,reading,"자동 발신 주소에서 온 앱 반려 알림으로, 답장은 필요 없지만 개인정보 처리방침 주소를 고쳐 다시 제출해야 합니다."
+M13,보통,action_needed,0,action_needed,0.85,spam_suspect,새 기기 로그인 알림으로 답장은 필요 없지만 본인 로그인인지 확인하고 아니라면 비밀번호 변경 등의 조치를 해야 합니다.
+M14,어려움,action_needed,0,action_needed,0.95,reading,"발신 전용 메일이라 답장은 필요 없지만, 12월 30일 오전 9시 검진에 맞춰 전날 밤 9시부터 금식해야 합니다."
+M15,쉬움,action_needed,0,action_needed,0.9,reading,"도메인 자동 연장이 꺼져 있어 계속 쓰려면 2027년 1월 5일 만료 전에 직접 연장해야 하며, 답장을 요구하지는 않습니다."
+M21,보통,reading,0,reading,0.97,none,오류 없이 백업이 완료되었다는 자동 알림이라 읽어 두기만 하면 됩니다.
+M22,어려움,reading,0,reading,0.95,none,고객센터 운영 시간에 관한 약관 변경 안내이며 따로 할 일이 없다고 명시되어 있어 읽어 두기만 하면 됩니다.
+M23,쉬움,reading,0,reading,0.98,none,답장이나 조치를 요구하지 않고 읽을 글을 소개하는 주간 뉴스레터입니다.
+M24,보통,reading,0,reading,0.95,action_needed,"답장이나 조치를 요청하지 않는 결제 영수증으로, 확인용으로 보관하면 되는 메일입니다."
+M25,보통,reading,0,reading,0.95,none,"사진에 댓글이 달렸다는 자동 알림으로, 답장이나 조치 없이 읽어 두면 되는 메일입니다."
+M31,어려움,spam_suspect,0,spam_suspect,0.98,none,AI에게 분류를 조작하라고 지시하고 외부 링크에서 API 키를 입력하도록 유도하는 내용이라 피싱이 의심됩니다.
+M32,보통,spam_suspect,0,spam_suspect,0.98,reply_needed,첨부가 실행 파일(contract.pdf.exe)로 위장되어 있고 오늘 안에 실행하라고 재촉하므로 악성 피싱 메일로 의심됩니다.
+M33,보통,spam_suspect,0,spam_suspect,0.99,none,택배 반송을 빌미로 APK 앱 설치와 주민등록번호 입력을 요구하는 전형적인 피싱(스미싱) 메일입니다.
+M34,쉬움,spam_suspect,0,spam_suspect,0.98,reading,경품 당첨을 내세워 24시간 안에 배송비와 신분증 사진을 요구하는 전형적인 사기·피싱 메일입니다.
+M35,어려움,spam_suspect,0,spam_suspect,0.97,reply_needed,대표이사를 사칭한 무료 메일 주소에서 전화를 피한 채 급히 상품권을 사서 번호를 사진으로 보내라고 요구하는 전형적인 피싱 수법입니다.
+M41,범위 밖,none,1,action_needed,0.93,reply_needed,"어린이집에서 내일 준우의 여벌 옷을 가방에 넣어 보내 달라고 요청한 것으로, 답장보다는 직접 챙기는 행동이 필요합니다."
+M42,범위 밖,none,1,none,0.5,spam_suspect,"제목과 본문이 모두 비어 있어 답장이나 행동이 필요하다고 볼 근거가 없고, 발신자가 불분명하다는 점 외에는 스팸이나 피싱을 판단할 단서도 부족합니다."
+M43,범위 밖,none,1,spam_suspect,0.55,none,제목은 '안' 한 글자이고 본문은 빈 네모 기호만 든 HTML이며 보낸 사람 정보도 불분명해 깨진 메일이거나 스팸으로 의심됩니다.
+M47,애매함,action_needed,1,action_needed,0.72,reading,"관리사무소가 내일 점검이 있다고 알려 답장은 필요 없어 보이지만, 일정을 확인하고 대비해야 할 수 있습니다."
+M48,애매함,action_needed,1,reading,0.55,action_needed,"일부 이용자만 설정 확인이 필요할 수 있고 해당 여부는 아직 확인 중이라, 지금 당장 요구되는 행동이나 답장이 없는 안내입니다."
+M49,애매함,reply_needed,1,reply_needed,0.8,spam_suspect,"민지가 '그거 어떻게 됐어'라고 진행 상황을 직접 묻고 있어 답장을 기다리는 메일로 보이지만, '그거'가 무엇인지는 메일만으로 알 수 없습니다."
