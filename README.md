@@ -19,8 +19,6 @@
 
 ![새 메일을 넣어 실행하는 장면](images/demo_run.gif)
 
-설치하지 않고 결과만 보려면 [저장된 결과 미리보기](https://gkerala.github.io/mail-routing-agent/)를 엽니다. 예시 메일 5개의 결과를 저장해 둔 페이지라 새 메일은 넣을 수 없습니다.
-
 ## 결과 (블라인드 200건)
 
 설정을 고정한 뒤, 분류기의 지침을 모르는 AI가 새로 쓴 메일로 한 번씩만 쟀습니다. 첫 40건은 Claude가, 다음 160건은 Claude와 GPT가 80건씩 썼습니다. 160건 중 96건은 겉모습과 정답이 다른 어려운 메일입니다.
@@ -67,6 +65,5 @@ python evaluate.py handle blind                # 처리 결과 채점
 | `compare.py` | 블라인드 200건에서 두 버전 비교 (LLM을 부르지 않음) |
 | `evaluate.py`, `results/` | 채점 코드와 측정 기록. OpenAI 결과는 파일 이름 끝에 모델 이름 |
 | `app.py`, `index.html` | 데모 화면 |
-| `demo.json` | GitHub Pages 데모가 보여 주는 저장된 결과. 모델이나 지침을 바꾸면 다시 만들어야 함 |
 
 회고는 [REPORT.md 7절](REPORT.md#7-회고)에 있습니다.

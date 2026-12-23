@@ -28,7 +28,6 @@
 </style>
 <h1>메일함 정리 라우팅 에이전트</h1>
 <p class="mute">메일이 어느 범주에 속하는지 먼저 고르고, 고른 범주에 맞는 방식으로 처리합니다. 애매한 메일은 처리하지 않고 사람에게 넘깁니다.</p>
-<p id="static" class="mute" hidden>이 페이지는 예시 메일 5개를 2026-12-23에 실제로 실행해 저장한 결과를 보여 줍니다. 새 메일은 저장소를 내려받아 <code>python app.py</code>로 실행하면 분류할 수 있습니다. 메일은 모두 지어낸 것입니다.</p>
 <main>
   <form id="f">
     <div id="samples" aria-label="예시 메일"></div>
@@ -41,9 +40,6 @@
 </main>
 <script>
 const $ = id => document.getElementById(id), out = $("out");
-// GitHub Pages에는 서버가 없으므로 demo.json에 저장한 결과를 보여 준다
-const LIVE = ["127.0.0.1", "localhost"].includes(location.hostname);
-let picked = "";
 const COLOR = { reply_needed: "#1f5fbf", action_needed: "#8a5a00", reading: "#1d7044", spam_suspect: "#a32036", none: "#525c69" };
 const DONE = { reply_needed: "답장 초안을 썼습니다", action_needed: "할 일로 바꿨습니다", reading: "세 줄로 요약했습니다", spam_suspect: "위험 신호를 정리했습니다" };
 const FIELD = { questions: "상대가 물은 것", draft: "답장 초안", need_check: "보내기 전에 채울 것", todo: "할 일", due: "기한", if_missed: "하지 않으면", summary: "세 줄 요약", signals: "위험 신호", advice: "이렇게 하세요" };
@@ -57,19 +53,8 @@ const SAMPLES = [
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
 for (const [name, ...v] of SAMPLES) {
   const b = el("button", name); b.type = "button";
-  b.onclick = () => { picked = name; ["sender", "subject", "body"].forEach((k, i) => $(k).value = v[i]); };
+  b.onclick = () => ["sender", "subject", "body"].forEach((k, i) => $(k).value = v[i]);
   $("samples").append(b);
-}
-if (!LIVE) {
-  $("static").hidden = false; $("go").textContent = "저장된 결과 보기";
-  ["sender", "subject", "body"].forEach(k => $(k).readOnly = true);
-  out.replaceChildren(el("p", "왼쪽에서 예시를 고른 뒤 버튼을 누르세요.", "mute"));
-}
-async function saved() {
-  if (!picked) throw new Error("예시를 먼저 골라 주세요.");
-  const r = await fetch("demo.json");
-  if (!r.ok) throw new Error(`저장된 결과를 불러오지 못했습니다(${r.status})`);
-  return (await r.json())[picked];
 }
 function show(d) {
   const status = el("div", d.handoff ? "사람에게 넘김: 처리하지 않았습니다" : "자동 처리: " + DONE[d.route], "status" + (d.handoff ? " handoff" : ""));
@@ -92,7 +77,6 @@ $("f").onsubmit = async e => {
   e.preventDefault(); $("go").disabled = true;
   out.replaceChildren(el("p", "처리하는 중입니다. 보통 몇 초, 길면 30초쯤 걸립니다.", "mute"));
   try {
-    if (!LIVE) return show(await saved());
     const r = await fetch("/api/route", { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ sender: $("sender").value, subject: $("subject").value, body: $("body").value }) });
     if (!r.ok) throw new Error(r.status === 422 ? "본문을 1~5,000자로 넣어 주세요." : `서버 오류(${r.status})`);
