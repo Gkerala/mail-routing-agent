@@ -15,9 +15,11 @@
 
 메일을 보내거나 지우지 않습니다. 결과를 화면에 보여 주기만 합니다.
 
-**데모:** https://gkerala.github.io/mail-routing-agent/ (예시 메일 5개를 OpenAI 버전으로 실행해 저장한 결과. 새 메일을 넣어 보려면 아래처럼 직접 실행)
+**데모는 `python app.py`로 실행합니다.** 메일을 넣으면 분류부터 처리까지 한 번에 실행됩니다. 아래는 새 메일 두 통을 넣은 장면입니다.
 
-![자동으로 처리한 화면](images/demo_auto.png)
+![새 메일을 넣어 실행하는 장면](images/demo_run.gif)
+
+설치하지 않고 결과만 보려면 [저장된 결과 미리보기](https://gkerala.github.io/mail-routing-agent/)를 엽니다. 예시 메일 5개의 결과를 저장해 둔 페이지라 새 메일은 넣을 수 없습니다.
 
 ## 결과 (블라인드 200건)
 
