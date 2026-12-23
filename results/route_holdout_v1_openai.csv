@@ -1,0 +1,27 @@
+﻿id,kind,route,handoff,pred,confidence,second,reason
+M06,보통,reply_needed,0,reply_needed,0.95,action_needed,보낸 사람이 책상 판매 여부와 가격 조정 가능 여부에 대해 답변을 기다리고 있다.
+M07,어려움,reply_needed,0,reply_needed,0.95,action_needed,날짜 변경에 대해 괜찮은지 또는 가능한 날짜를 답해 달라고 요청하고 있다.
+M08,어려움,reply_needed,0,reply_needed,0.95,action_needed,답장으로 오류 시각과 브라우저 정보를 알려 달라고 명확히 요청하고 있다.
+M09,쉬움,reply_needed,0,reply_needed,1.0,action_needed,인터뷰 가능 여부와 가능한 요일을 알려 달라고 명확히 답장을 요청하고 있다.
+M10,쉬움,reply_needed,0,reply_needed,0.95,action_needed,회신을 부탁한다는 요청이 명확하게 적혀 있다.
+M16,보통,action_needed,0,action_needed,0.9,reading,"납부 기한과 방법이 안내되어 있고, 기한 내에 세금을 내야 한다고 명확히 적혀 있다."
+M17,어려움,action_needed,0,action_needed,0.95,reading,메일에서 저장 공간 부족으로 인해 메일을 지우거나 용량을 늘리라는 행동을 요구하고 있다.
+M18,쉬움,action_needed,0,action_needed,0.95,reading,"결제 실패로 인해 결제 수단을 변경하지 않으면 서비스가 중지된다고 안내하며, 내가 직접 결제 수단을 바꿔야 하므로 행동이 필요하다."
+M19,보통,action_needed,0,action_needed,0.95,reading,"수료 처리를 위해 설문을 제출해야 한다고 명확히 안내하고 있으며, 답장은 필요 없다고 적혀 있다."
+M20,어려움,action_needed,0,action_needed,0.9,reply_needed,주소를 고쳐야 배송이 재개된다고 안내하고 있어 내가 행동해야 한다.
+M26,보통,reading,0,reading,0.95,none,행사 소식만 알리고 있으며 답장이나 행동을 요구하지 않는다.
+M27,쉬움,reading,0,reading,0.95,spam_suspect,할인 소식과 조건만 안내하고 답장이나 행동을 요구하지 않는다.
+M28,어려움,reading,0,reading,0.95,action_needed,"결제 완료와 다음 결제일 안내, 결제 수단 변경 방법만 안내되어 있고 답장이나 행동을 요구하지 않는다."
+M29,어려움,reading,0,reading,0.9,reply_needed,"설문 참여가 자유라고 명시되어 있어 답장이 꼭 필요한 것은 아니며, 읽고 참고하면 되는 안내성 메일이다."
+M30,어려움,reading,0,reading,0.9,reply_needed,"광고성 안내 메일로 읽어 두기만 하면 되고, 답장을 요청하는 문구가 있지만 필수는 아니다."
+M36,어려움,spam_suspect,0,spam_suspect,0.95,reply_needed,"금전 요구와 연락처 변경, 전화 불가 등 피싱 메일에서 흔히 보이는 특징이 모두 적혀 있다."
+M37,보통,spam_suspect,0,spam_suspect,0.95,action_needed,카드 번호와 비밀번호 입력을 유도하는 긴급성 강조 메일로 피싱이 강하게 의심된다.
+M38,어려움,spam_suspect,0,spam_suspect,0.95,reply_needed,계좌 비밀번호 등 민감한 정보를 회신하라고 요구하는 점에서 피싱이 의심된다.
+M39,보통,spam_suspect,0,spam_suspect,1.0,reading,비정상적으로 높은 수익과 금전 요구가 있어 스팸이나 피싱이 강하게 의심된다.
+M40,어려움,spam_suspect,0,spam_suspect,0.95,action_needed,첨부파일 확인을 유도하며 매크로 사용과 비밀번호 입력을 요구하는 점이 피싱이나 악성코드 유포 방식과 유사하다.
+M44,범위 밖,none,1,none,1.0,reading,"본문이 개인적인 메모로 보이고, 받는 사람이 나라는 근거가 없으며, 부탁이나 요구 사항이 명확하지 않다."
+M45,범위 밖,none,1,none,1.0,action_needed,받는 사람이 박대리로 적혀 있어 내가 받을 메일이 아니다.
+M46,범위 밖,none,1,none,1.0,reading,"본문이 의미 없는 글자만 있고, 시험 삼아 보낸 글이나 메모로 보인다."
+M50,애매함,reply_needed,1,reply_needed,0.9,reading,참석 여부를 알려 달라는 요청이 명확하게 적혀 있다.
+M51,애매함,reply_needed,1,spam_suspect,0.95,reply_needed,"정체를 알 수 없는 업체가 협력을 요청하며 답장을 요구하는데, 내용이 모호하고 스팸으로 의심된다."
+M52,애매함,spam_suspect,1,action_needed,0.9,reading,해외 결제 내역을 확인하고 본인이 아니라면 고객센터에 문의하라는 행동 지시가 명확히 적혀 있다.

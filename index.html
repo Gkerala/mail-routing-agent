@@ -63,6 +63,7 @@ function show(d) {
   out.replaceChildren(status, el("div", "고른 범주: " + d.route_ko, "route"), el("p", d.reason),
     el("h2", `확신도 ${d.confidence.toFixed(2)} (기준 ${d.threshold.toFixed(2)})`), m);
   if (d.second_ko) out.append(el("p", "두 번째 후보: " + d.second_ko, "mute"));
+  out.append(el("p", "모델: " + d.model, "mute"));
   if (d.handoff) out.append(el("h2", "넘긴 이유"), el("p", d.handoff));
   for (const [k, v] of Object.entries(d.result)) {
     if (k === "quotes" || (Array.isArray(v) && !v.length)) continue;

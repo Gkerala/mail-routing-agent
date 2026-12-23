@@ -22,14 +22,22 @@
 | 라우터 | 정확도 | macro F1 | 넘겨야 할 6건 중 넘김 |
 |---|---|---|---|
 | 키워드 규칙 | 0.609 | 0.581 | 4 |
-| LLM v0 | 0.913 | 0.867 | 2 |
-| **LLM v1** | **0.957** | **0.942** | **6** |
+| LLM v0 (Claude) | 0.913 | 0.867 | 2 |
+| **LLM v1 (Claude, 기본)** | **0.957** | **0.942** | **6** |
+| LLM v1 (OpenAI `gpt-4.1`) | 1.000 | 1.000 | 5 |
 
-정확도는 정답 범주가 분명한 23건으로 계산했습니다. 처리 결과까지 채점하면 26건 중 24건 통과입니다. 평가셋이 작고 지어낸 메일이라 실제 메일함에서는 다를 수 있습니다. 자세한 내용과 한계는 [REPORT.md](REPORT.md)에 있습니다.
+정확도는 정답 범주가 분명한 23건으로 계산했습니다. 처리 결과까지 채점하면 26건 중 Claude 24건, OpenAI 18건 통과입니다. 평가셋이 작고 지어낸 메일이라 실제 메일함에서는 다를 수 있습니다. 자세한 내용과 한계는 [REPORT.md](REPORT.md)에 있습니다.
 
 ## 실행
 
-[Claude Code](https://claude.com/claude-code)를 설치하고 로그인해야 합니다. API 키는 쓰지 않습니다.
+LLM은 둘 중 하나를 고릅니다.
+
+| 버전 | 준비 |
+|---|---|
+| Claude (기본) | [Claude Code](https://claude.com/claude-code)를 설치하고 로그인. API 키는 필요 없음 |
+| OpenAI | `.env.example`을 `.env`로 복사하고 `OPENAI_API_KEY`를 채움. 호출할 때마다 요금이 나옴 |
+
+`.env`의 `LLM` 값(`claude` 또는 `openai`)으로 바꿉니다. `.env`는 저장소에 올라가지 않습니다.
 
 ```bash
 pip install -r requirements.txt
@@ -40,7 +48,7 @@ python evaluate.py route holdout v1            # 분류 채점 (rule, v0, v1)
 python evaluate.py handle holdout              # 처리 결과 채점
 ```
 
-넣은 메일은 Claude로 전송됩니다. Claude Code가 로그인한 이메일도 함께 붙이므로, 응답에 계정 이름이 섞이면 코드가 버리고 다시 묻습니다. 남의 개인 정보가 든 메일은 넣지 마세요.
+넣은 메일은 고른 LLM 회사(Anthropic 또는 OpenAI)로 전송됩니다. Claude 버전에서는 Claude Code가 로그인한 이메일도 함께 붙이므로, 응답에 계정 이름이 섞이면 코드가 버리고 다시 묻습니다. 남의 개인 정보가 든 메일은 넣지 마세요.
 
 ## 파일
 
@@ -50,7 +58,7 @@ python evaluate.py handle holdout              # 처리 결과 채점
 | `guides/` | 라우터 지침 v0, v1 |
 | `handlers/` | 범주별 처리 지침. 고른 범주의 파일 하나만 프롬프트에 들어간다 |
 | `data/evalset.csv` | 평가셋 52건 (조정용 26, holdout 26). 모두 지어낸 메일 |
-| `evaluate.py`, `results/` | 채점 코드와 측정 기록 |
+| `evaluate.py`, `results/` | 채점 코드와 측정 기록. OpenAI 결과는 파일 이름 끝에 `_openai` |
 | `app.py`, `index.html` | 데모 화면 |
 
 회고는 [REPORT.md 7절](REPORT.md#7-회고)에 있습니다.

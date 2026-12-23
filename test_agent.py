@@ -8,6 +8,7 @@ import agent
 import app
 import evaluate
 
+agent.THRESHOLD = 0.7  # .env에서 어느 LLM을 골랐든 같은 기준으로 검사한다
 MAIL = {"sender": "a <a@x.example>", "subject": "결제 실패", "body": "12월 28일까지 9,900원을 결제해 주세요."}
 ACTION = {"todo": "결제하기", "due": "12월 28일", "if_missed": None, "quotes": ["12월 28일까지 9,900원을 결제해 주세요."]}
 
@@ -50,11 +51,18 @@ def test_classify_failure_goes_to_human(monkeypatch):
 
 def test_account_leak_is_rejected(monkeypatch):
     leaked = '{"route": "none", "confidence": 1.0, "reason": "계정 secretuser로 보아 잘못 온 메일"}'
+    monkeypatch.setattr(agent, "LLM", "claude")
     monkeypatch.setattr(agent.shutil, "which", lambda _: "claude")
     monkeypatch.setattr(agent, "account", lambda _: "secretuser")
     monkeypatch.setattr(agent.subprocess, "run", lambda *a, **k: agent.subprocess.CompletedProcess(a, 0, leaked, ""))
     out = agent.run(**MAIL)
     assert "계정 정보가 섞임" in out["handoff"] and "secretuser" not in str(out)
+
+
+def test_openai_error_hides_details(monkeypatch):
+    monkeypatch.setattr(agent, "LLM", "openai")
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    assert "OPENAI_API_KEY를 확인하세요" in agent.run(**MAIL)["handoff"]
 
 
 # 채점기 확인: 사람이 쓴 모범 답안은 통과하고, 일부러 틀리게 쓴 답은 걸려야 한다

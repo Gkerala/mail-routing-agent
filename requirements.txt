@@ -6,3 +6,5 @@ pandas>=2
 scikit-learn>=1.5
 pytest>=8
 httpx>=0.27
+openai>=3.5
+python-dotenv>=1

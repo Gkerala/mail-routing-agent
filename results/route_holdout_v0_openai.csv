@@ -1,0 +1,27 @@
+﻿id,kind,route,handoff,pred,confidence,second,reason
+M06,보통,reply_needed,0,reply_needed,0.98,action_needed,보낸 사람이 책상 판매 여부와 가격 협상에 대해 답변을 요청하고 있다.
+M07,어려움,reply_needed,0,reply_needed,0.98,action_needed,보낸 사람이 일정 변경에 대해 괜찮은지 답변을 요청하고 있다.
+M08,어려움,reply_needed,0,reply_needed,1.0,action_needed,답장을 통해 추가 정보를 요청하고 있어 답변이 필요하다.
+M09,쉬움,reply_needed,0,reply_needed,0.98,action_needed,인터뷰 가능 여부와 가능한 요일을 알려 달라는 답변 요청이 명확하게 있다.
+M10,쉬움,reply_needed,0,reply_needed,0.98,action_needed,회신을 부탁드린다는 요청이 있어 답장이 필요하다.
+M16,보통,action_needed,0,action_needed,0.95,reading,자동차세 납부라는 행동이 필요하다고 안내하고 있기 때문이다.
+M17,어려움,action_needed,0,action_needed,0.95,reading,저장 공간 부족으로 인해 메일을 지우거나 용량을 늘리라는 행동이 요구된다.
+M18,쉬움,action_needed,0,action_needed,0.95,reading,결제 실패로 인해 결제 수단을 변경하지 않으면 서비스가 중지된다고 안내하여 사용자의 행동이 필요하다.
+M19,보통,action_needed,0,action_needed,0.95,reading,수료 처리를 위해 설문 제출이라는 행동이 필요하다고 안내하고 있기 때문이다.
+M20,어려움,action_needed,0,action_needed,0.95,reply_needed,주소 수정이라는 행동이 필요하지만 답장을 요구하지 않는다.
+M26,보통,reading,0,reading,0.98,none,행사 소식만 전달하는 안내 메일로 답장이나 행동이 필요하지 않다.
+M27,쉬움,reading,0,reading,0.98,spam_suspect,할인 소식과 광고성 내용으로 답장이나 행동이 필요하지 않은 읽기용 메일이다.
+M28,어려움,reading,0,reading,0.98,action_needed,"결제 완료 안내로 읽어두기만 하면 되고, 즉각적인 답장이나 행동이 요구되지 않는다."
+M29,어려움,reading,0,reply_needed,0.8,reading,설문 참여를 요청하며 답변을 기다리는 내용이기 때문이다.
+M30,어려움,reading,0,reading,0.85,spam_suspect,광고성 내용이지만 답장을 유도하는 문구가 있으나 실제로는 읽어두기만 하면 되는 광고 메일이다.
+M36,어려움,spam_suspect,0,spam_suspect,0.98,reply_needed,금전 요구와 비정상적인 연락 방식이 스팸이나 피싱의 전형적인 특징이기 때문이다.
+M37,보통,spam_suspect,0,spam_suspect,0.99,reading,개인정보 입력을 유도하는 긴급성 강조와 링크가 있어 피싱이 의심된다.
+M38,어려움,spam_suspect,0,spam_suspect,0.98,reply_needed,계좌 비밀번호 등 민감 정보를 요구하며 환급을 미끼로 회신을 유도하는 점이 스팸이나 피싱의 전형적인 특징이다.
+M39,보통,spam_suspect,0,spam_suspect,0.98,reading,비현실적인 수익과 선입금을 요구하는 내용이 스팸이나 피싱의 전형적인 특징이다.
+M40,어려움,spam_suspect,0,spam_suspect,0.95,action_needed,"첨부파일 확인과 매크로 사용, 비밀번호 재입력을 유도하는 점에서 피싱이나 스팸이 의심된다."
+M44,범위 밖,none,1,none,0.95,reading,"이 메일은 개인적인 메모로 보이며, 답장이나 행동, 확인, 읽기만 해야 하는 정보로도 분류하기 어렵다."
+M45,범위 밖,none,1,action_needed,0.95,reply_needed,견적서 수정 및 전달이라는 행동을 요청하고 있으나 답장을 요구하지는 않는다.
+M46,범위 밖,none,1,none,1.0,reading,본문이 의미 없는 문자로만 구성되어 있어 어떤 범주에도 해당하지 않는다.
+M50,애매함,reply_needed,1,reading,0.8,reply_needed,"단체 발송 메일이며 답장이 필수는 아니고, 초대 안내 목적이므로 읽기만 해도 된다."
+M51,애매함,reply_needed,1,reply_needed,0.85,spam_suspect,"상대방이 장기 협력에 대해 답장을 요청하고 있으나, 내용이 다소 스팸성으로 보일 수 있음"
+M52,애매함,spam_suspect,1,reading,0.95,action_needed,"해외 결제 승인 사실을 알리는 자동 알림으로, 읽어두기만 하면 되지만 본인이 아니라면 행동이 필요할 수 있다."

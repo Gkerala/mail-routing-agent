@@ -3,6 +3,7 @@
 사용: python evaluate.py route {dev|holdout} {rule|v0|v1}   라우터와 넘기기 채점
       python evaluate.py sweep {rule|v0|v1}                 조정용에서 넘기기 기준값 비교
       python evaluate.py handle {dev|holdout}               범주별 처리 결과 채점(전체 그래프 실행)
+환경변수 LLM=openai를 주면 OpenAI로 잰다(결과 파일 이름에 _openai가 붙는다).
 """
 import json
 import sys
@@ -16,6 +17,7 @@ import agent
 
 HERE = Path(__file__).parent
 WORKERS = 5
+TAG = "" if agent.LLM == "claude" else f"_{agent.LLM}"  # 결과 파일 이름 뒤에 붙는다
 # 비교용 규칙 라우터. 위에서부터 먼저 걸리는 범주를 고른다.
 RULES = [("spam_suspect", ("당첨", "긴급", "비밀번호", "계좌", "환급")),
          ("reply_needed", ("?", "회신", "답장", "문의")),
@@ -48,7 +50,7 @@ def predict(split: str, router: str) -> pd.DataFrame:
         got = list(pool.map(lambda r: decide(r, router), df.itertuples()))
     df = df.join(pd.DataFrame(got).rename(columns={"route": "pred"}))
     df[["id", "kind", "route", "handoff", "pred", "confidence", "second", "reason"]].to_csv(
-        HERE / "results" / f"route_{split}_{router}.csv", index=False, encoding="utf-8-sig")
+        HERE / "results" / f"route_{split}_{router}{TAG}.csv", index=False, encoding="utf-8-sig")
     return df
 
 
@@ -102,7 +104,7 @@ def handle(split: str) -> None:
         records.append({"id": r.id, "gold": r.route, "gold_handoff": r.handoff, "faults": faults, **s})
         if faults:
             print(f"  {r.id} [{r.kind}] {r.subject}: {'; '.join(faults)}")
-    path = HERE / "results" / f"handle_{split}.json"
+    path = HERE / "results" / f"handle_{split}{TAG}.json"
     path.write_text(json.dumps(records, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"[handle {split}] 통과 {ok}/{len(df)} → {path.name}")
 
@@ -113,7 +115,7 @@ def main() -> None:
         case ["route", ("dev" | "holdout") as split, ("rule" | "v0" | "v1") as router]:
             report_route(predict(split, router), f"{split} {router}")
         case ["sweep", ("rule" | "v0" | "v1") as router]:
-            df = pd.read_csv(HERE / "results" / f"route_dev_{router}.csv", keep_default_na=False)
+            df = pd.read_csv(HERE / "results" / f"route_dev_{router}{TAG}.csv", keep_default_na=False)
             for t in (0.0, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95):
                 print(gate_line(df, t))
         case ["handle", ("dev" | "holdout") as split]:

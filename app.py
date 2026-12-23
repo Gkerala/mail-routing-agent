@@ -30,7 +30,7 @@ def route(mail: Mail) -> dict:
     s = agent.run(**mail.model_dump())
     return {**{k: s[k] for k in ("route", "confidence", "reason", "handoff", "result")},
             "route_ko": agent.ROUTE_KO[s["route"]], "second_ko": agent.ROUTE_KO.get(s["second"], ""),
-            "threshold": agent.THRESHOLD}
+            "threshold": agent.THRESHOLD, "model": agent.MODELS[agent.LLM]}
 
 
 if __name__ == "__main__":

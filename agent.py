@@ -1,7 +1,8 @@
 """메일함 정리 라우팅 에이전트: classify → gate → (범주별 처리 → check) 또는 handoff.
 
 사용: python agent.py "보낸 사람" "제목" "본문"
-LLM은 Claude Code CLI(`claude -p`)로 부른다. 도구를 모두 꺼서 메일 속 지시문이 실행될 길이 없다.
+LLM은 환경변수 LLM으로 고른다: claude(기본, Claude Code CLI) 또는 openai(OPENAI_API_KEY 필요).
+어느 쪽이든 도구를 주지 않아서 메일 속 지시문이 실행될 길이 없다.
 """
 from __future__ import annotations
 
@@ -16,13 +17,19 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal, TypedDict
 
+from dotenv import load_dotenv
 from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel, Field, ValidationError
 
 HERE = Path(__file__).parent
-MODEL = "sonnet"
+load_dotenv(HERE / ".env")
+MODELS = {"claude": "sonnet", "openai": "gpt-4.1"}
+LLM = os.environ.get("LLM", "claude")
+if LLM not in MODELS:
+    raise SystemExit(f"LLM은 {' 또는 '.join(MODELS)}여야 합니다: {LLM}")
+# 모델마다 확신도를 매기는 버릇이 달라 기준도 따로 둔다. 둘 다 조정용(dev)만 보고 정했다.
+THRESHOLD = {"claude": 0.7, "openai": 0.95}[LLM]
 GUIDE = "v1"
-THRESHOLD = 0.7  # 이보다 낮은 확신도는 사람에게 넘긴다. 조정용 평가셋으로 정했다(REPORT.md 4절).
 HANDLED = ("reply_needed", "action_needed", "reading", "spam_suspect")
 ROUTES = (*HANDLED, "none")
 ROUTE_KO = {"reply_needed": "답장 필요", "action_needed": "확인 필요", "reading": "읽을거리",
@@ -103,28 +110,50 @@ def account(exe: str) -> str:
     return email.split("@")[0].lower()
 
 
-def ask(guide: Path, mail: str, schema: type[BaseModel]) -> BaseModel:
-    """LLM을 한 번 부르고 JSON을 검증한다. 형식이 틀리면 두 번까지 다시 묻는다."""
+def prompt(mail: str) -> str:
+    return f"<mail>\n{mail}\n</mail>\n\n{ONLY_MAIL}"
+
+
+def ask_claude(guide: Path, mail: str) -> str:
     exe = shutil.which("claude")
     if not exe:
         raise LLMError("claude 명령을 찾지 못했습니다. Claude Code를 설치하고 로그인하세요.")
-    cmd = [exe, "-p", "--model", MODEL, "--system-prompt-file", str(guide), "--tools", "", "--setting-sources", "",
+    cmd = [exe, "-p", "--model", MODELS["claude"], "--system-prompt-file", str(guide), "--tools", "", "--setting-sources", "",
            "--strict-mcp-config", "--no-session-persistence"]
     me = account(exe)
+    try:
+        p = subprocess.run(cmd, input=prompt(mail), capture_output=True, text=True, encoding="utf-8",
+                           cwd=tempfile.gettempdir(), timeout=180, env={**os.environ, **CLI_ENV})
+    except subprocess.TimeoutExpired as e:
+        raise LLMError("시간 초과") from e
+    if me and me in p.stdout.lower() and me not in mail.lower():
+        raise LLMError("응답에 로그인 계정 정보가 섞임")
+    return p.stdout or p.stderr
+
+
+def ask_openai(guide: Path, mail: str) -> str:
+    from openai import OpenAI, OpenAIError
+    try:
+        return OpenAI(timeout=60).responses.create(
+            model=MODELS["openai"], temperature=0, store=False,
+            instructions=guide.read_text(encoding="utf-8"), input=prompt(mail)).output_text
+    except OpenAIError as e:
+        # 오류 원문에는 키 일부가 들어갈 수 있어 종류만 남긴다
+        raise LLMError(f"OpenAI 호출 실패({type(e).__name__}). OPENAI_API_KEY를 확인하세요.") from e
+
+
+def ask(guide: Path, mail: str, schema: type[BaseModel]) -> BaseModel:
+    """LLM을 부르고 JSON을 검증한다. 실패하거나 형식이 틀리면 두 번까지 다시 묻는다."""
+    call = {"claude": ask_claude, "openai": ask_openai}[LLM]
     error = ""
     for _ in range(3):
         try:
-            p = subprocess.run(cmd, input=f"<mail>\n{mail}\n</mail>\n\n{ONLY_MAIL}", capture_output=True, text=True,
-                               encoding="utf-8", cwd=tempfile.gettempdir(), timeout=180,
-                               env={**os.environ, **CLI_ENV})
-            m = re.search(r"\{.*\}", p.stdout, re.S)
-            if me and me in p.stdout.lower() and me not in mail.lower():
-                error = "응답에 로그인 계정 정보가 섞임"
-                continue
+            text = call(guide, mail)
+            m = re.search(r"\{.*\}", text, re.S)
             if m:
                 return schema.model_validate_json(m.group(0))
-            error = (p.stdout or p.stderr).strip()[:200] or f"빈 응답(종료 코드 {p.returncode})"
-        except (ValidationError, subprocess.TimeoutExpired) as e:
+            error = text.strip()[:200] or "빈 응답"
+        except (LLMError, ValidationError) as e:
             error = str(e)[:200]
     raise LLMError(error)
 

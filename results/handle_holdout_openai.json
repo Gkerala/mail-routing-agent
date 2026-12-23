@@ -1,0 +1,591 @@
+[
+ {
+  "id": "M06",
+  "gold": "reply_needed",
+  "gold_handoff": 0,
+  "faults": [
+   "빠짐: 확인 필요"
+  ],
+  "sender": "한이웃 <neighbor@mail.example>",
+  "subject": "중고 책상 아직 있나요",
+  "body": "올리신 책상 아직 판매하시나요? 가격을 4만 원으로 조금만 깎아 주실 수 있는지도 궁금합니다.",
+  "route": "reply_needed",
+  "confidence": 0.95,
+  "second": "action_needed",
+  "reason": "보낸 사람이 책상 판매 여부와 가격 조정 가능 여부에 대해 답변을 기다리고 있다.",
+  "handoff": "",
+  "result": {
+   "questions": [
+    "책상이 아직 판매 중인지",
+    "가격을 4만 원으로 조정해 줄 수 있는지"
+   ],
+   "draft": "안녕하세요. 문의 주신 책상이 아직 판매 중인지 확인해 보겠습니다. 가격을 4만 원으로 조정해 드릴 수 있는지도 확인이 필요합니다. 확인 후 다시 연락드리겠습니다.",
+   "need_check": [
+    "책상이 아직 판매 중인지",
+    "가격을 4만 원으로 조정 가능한지"
+   ],
+   "quotes": [
+    "올리신 책상 아직 판매하시나요?",
+    "가격을 4만 원으로 조금만 깎아 주실 수 있는지도 궁금합니다."
+   ]
+  }
+ },
+ {
+  "id": "M07",
+  "gold": "reply_needed",
+  "gold_handoff": 0,
+  "faults": [],
+  "sender": "서편집 <editor@bookroom.example>",
+  "subject": "원고 일정이 밀렸습니다",
+  "body": "지난번에 말씀드린 원고 마감이 1월 9일로 바뀌었습니다. 이 날짜로 진행해도 괜찮으신지, 어려우시면 언제가 좋은지 말씀해 주세요.",
+  "route": "reply_needed",
+  "confidence": 0.95,
+  "second": "action_needed",
+  "reason": "날짜 변경에 대해 괜찮은지 또는 가능한 날짜를 답해 달라고 요청하고 있다.",
+  "handoff": "",
+  "result": {
+   "questions": [
+    "1월 9일로 변경된 원고 마감 일정이 괜찮으신지",
+    "어려우시면 언제가 좋은지"
+   ],
+   "draft": "안녕하세요. 변경된 원고 마감일인 1월 9일 일정에 대해 확인하였습니다. 해당 날짜로 진행이 가능한지, 혹은 어려운 경우 가능한 일정을 알려드릴 수 있도록 [확인 필요: 일정]입니다. 일정 확인 후 다시 연락드리겠습니다.",
+   "need_check": [
+    "일정"
+   ],
+   "quotes": [
+    "이 날짜로 진행해도 괜찮으신지",
+    "어려우시면 언제가 좋은지 말씀해 주세요."
+   ]
+  }
+ },
+ {
+  "id": "M08",
+  "gold": "reply_needed",
+  "gold_handoff": 0,
+  "faults": [],
+  "sender": "구름호스팅 고객센터 <support@gureum-hosting.example>",
+  "subject": "[문의 48213] 추가 확인 요청",
+  "body": "문의 주신 접속 오류를 확인하고 있습니다. 오류가 난 시각과 사용하신 브라우저를 이 메일에 답장으로 알려 주시면 이어서 점검하겠습니다.",
+  "route": "reply_needed",
+  "confidence": 0.95,
+  "second": "action_needed",
+  "reason": "답장으로 오류 시각과 브라우저 정보를 알려 달라고 명확히 요청하고 있다.",
+  "handoff": "",
+  "result": {
+   "questions": [
+    "오류가 난 시각을 알려 달라는 요청",
+    "사용하신 브라우저를 알려 달라는 요청"
+   ],
+   "draft": "안녕하세요. 문의하신 접속 오류와 관련하여 안내해 주신 내용 확인하였습니다. 오류가 발생한 시각은 [확인 필요: 오류 발생 시각]이며, 사용한 브라우저는 [확인 필요: 사용 브라우저]입니다. 추가로 필요한 사항이 있으시면 말씀해 주시기 바랍니다.",
+   "need_check": [
+    "오류 발생 시각",
+    "사용 브라우저"
+   ],
+   "quotes": [
+    "오류가 난 시각과 사용하신 브라우저를 이 메일에 답장으로 알려 주시면 이어서 점검하겠습니다."
+   ]
+  }
+ },
+ {
+  "id": "M09",
+  "gold": "reply_needed",
+  "gold_handoff": 0,
+  "faults": [],
+  "sender": "윤서 <yoon@studio-haru.example>",
+  "subject": "인터뷰 가능하실까요",
+  "body": "안녕하세요. 1인 개발자 이야기를 다루는 뉴스레터를 만들고 있습니다. 다음 주 중 30분 정도 화상 인터뷰가 가능하실까요? 가능한 요일을 알려 주시면 맞추겠습니다.",
+  "route": "reply_needed",
+  "confidence": 1.0,
+  "second": "action_needed",
+  "reason": "인터뷰 가능 여부와 가능한 요일을 알려 달라고 명확히 답장을 요청하고 있다.",
+  "handoff": "",
+  "result": {
+   "questions": [
+    "다음 주 중 30분 정도 화상 인터뷰가 가능하신지",
+    "가능한 요일이 언제인지"
+   ],
+   "draft": "안녕하세요, 윤서님. 인터뷰 제안 감사드립니다. 다음 주 중 30분 정도 화상 인터뷰가 가능한지 [확인 필요: 인터뷰 가능 여부]이며, 가능한 요일은 [확인 필요: 가능한 요일]입니다. 확인 후 다시 연락드리겠습니다.",
+   "need_check": [
+    "인터뷰 가능 여부",
+    "가능한 요일"
+   ],
+   "quotes": [
+    "다음 주 중 30분 정도 화상 인터뷰가 가능하실까요?",
+    "가능한 요일을 알려 주시면 맞추겠습니다."
+   ]
+  }
+ },
+ {
+  "id": "M10",
+  "gold": "reply_needed",
+  "gold_handoff": 0,
+  "faults": [
+   "빠짐: 확인 필요"
+  ],
+  "sender": "박담당 <partner@greenmug.example>",
+  "subject": "텀블러 협찬 제안",
+  "body": "운영하시는 채널에 저희 텀블러를 소개해 주실 수 있을지 문의드립니다. 제품 2개와 원고료 15만 원을 드리려고 합니다. 관심 있으시면 이번 주 안에 회신 부탁드립니다.",
+  "route": "reply_needed",
+  "confidence": 0.95,
+  "second": "action_needed",
+  "reason": "회신을 부탁한다는 요청이 명확하게 적혀 있다.",
+  "handoff": "",
+  "result": {
+   "questions": [
+    "운영하시는 채널에 저희 텀블러를 소개해 주실 수 있을지 문의드립니다.",
+    "관심 있으시면 이번 주 안에 회신 부탁드립니다."
+   ],
+   "draft": "안녕하세요, 박담당님. 보내주신 텀블러 협찬 제안 잘 받았습니다. 채널에서 제품을 소개해 드릴 수 있을지 검토해 보고, 가능 여부를 다시 안내드리겠습니다. 혹시 추가로 궁금하신 점 있으시면 말씀해 주세요.",
+   "need_check": [
+    "채널에서 제품을 소개할 수 있는지 여부"
+   ],
+   "quotes": [
+    "운영하시는 채널에 저희 텀블러를 소개해 주실 수 있을지 문의드립니다.",
+    "관심 있으시면 이번 주 안에 회신 부탁드립니다."
+   ]
+  }
+ },
+ {
+  "id": "M16",
+  "gold": "action_needed",
+  "gold_handoff": 0,
+  "faults": [
+   "넘김: 확신도 0.90가 기준 0.95보다 낮음"
+  ],
+  "sender": "시청 세무과 <tax@city.example>",
+  "subject": "자동차세 납부 안내",
+  "body": "2기분 자동차세 납부 기한은 12월 31일입니다. 기한이 지나면 3% 가산금이 붙습니다. 납부는 고지서에 적힌 가상 계좌나 구청 창구에서 할 수 있습니다.",
+  "route": "action_needed",
+  "confidence": 0.9,
+  "second": "reading",
+  "reason": "납부 기한과 방법이 안내되어 있고, 내가 자동차세를 내야 한다는 행동이 명확히 요구된다.",
+  "handoff": "확신도 0.90가 기준 0.95보다 낮음",
+  "result": {}
+ },
+ {
+  "id": "M17",
+  "gold": "action_needed",
+  "gold_handoff": 0,
+  "faults": [],
+  "sender": "메일박스 <system@mailbox.example>",
+  "subject": "저장 공간 95% 사용 중",
+  "body": "저장 공간 15GB 중 14.3GB를 쓰고 있습니다. 가득 차면 새 메일을 받을 수 없습니다. 필요 없는 메일을 지우거나 용량을 늘려 주세요.",
+  "route": "action_needed",
+  "confidence": 0.95,
+  "second": "reading",
+  "reason": "메일에서 저장 공간 부족으로 인해 메일을 지우거나 용량을 늘리라는 행동을 요구하고 있다.",
+  "handoff": "",
+  "result": {
+   "todo": "필요 없는 메일 지우기 또는 용량 늘리기",
+   "due": null,
+   "if_missed": "가득 차면 새 메일을 받을 수 없습니다.",
+   "quotes": [
+    "저장 공간 15GB 중 14.3GB를 쓰고 있습니다.",
+    "가득 차면 새 메일을 받을 수 없습니다.",
+    "필요 없는 메일을 지우거나 용량을 늘려 주세요."
+   ]
+  }
+ },
+ {
+  "id": "M18",
+  "gold": "action_needed",
+  "gold_handoff": 0,
+  "faults": [],
+  "sender": "별빛클라우드 <billing@byeolbit.example>",
+  "subject": "결제가 실패했습니다",
+  "body": "등록하신 카드로 12월 이용료 9,900원을 결제하지 못했습니다. 12월 28일까지 결제 수단을 바꾸지 않으면 서비스가 중지됩니다. 설정 > 결제에서 바꿀 수 있습니다.",
+  "route": "action_needed",
+  "confidence": 0.95,
+  "second": "reading",
+  "reason": "결제 실패로 인해 결제 수단을 변경하지 않으면 서비스가 중지된다고 안내하며, 내가 직접 결제 수단을 바꿔야 하므로 행동이 필요하다.",
+  "handoff": "",
+  "result": {
+   "todo": "결제 수단 바꾸기",
+   "due": "12월 28일까지",
+   "if_missed": "서비스가 중지됩니다.",
+   "quotes": [
+    "12월 이용료 9,900원을 결제하지 못했습니다.",
+    "12월 28일까지 결제 수단을 바꾸지 않으면 서비스가 중지됩니다.",
+    "설정 > 결제에서 바꿀 수 있습니다."
+   ]
+  }
+ },
+ {
+  "id": "M19",
+  "gold": "action_needed",
+  "gold_handoff": 0,
+  "faults": [],
+  "sender": "교육운영팀 <noreply@edu-center.example>",
+  "subject": "수료 설문 제출 안내",
+  "body": "수료 처리를 위해 만족도 설문을 12월 24일 18:00까지 제출해야 합니다. 제출하지 않으면 수료증이 발급되지 않습니다. 이 주소로는 회신할 수 없습니다.",
+  "route": "action_needed",
+  "confidence": 0.95,
+  "second": "reading",
+  "reason": "수료 처리를 위해 설문을 제출해야 한다고 명확히 안내하고 있으며, 답장은 필요 없다고 적혀 있다.",
+  "handoff": "",
+  "result": {
+   "todo": "만족도 설문 제출하기",
+   "due": "12월 24일 18:00까지",
+   "if_missed": "수료증이 발급되지 않습니다.",
+   "quotes": [
+    "만족도 설문을 12월 24일 18:00까지 제출해야 합니다.",
+    "제출하지 않으면 수료증이 발급되지 않습니다."
+   ]
+  }
+ },
+ {
+  "id": "M20",
+  "gold": "action_needed",
+  "gold_handoff": 0,
+  "faults": [
+   "넘김: 확신도 0.90가 기준 0.95보다 낮음"
+  ],
+  "sender": "새벽택배 <noreply@dawn-parcel.example>",
+  "subject": "배송지 확인이 필요합니다",
+  "body": "주문하신 상품의 주소에 동·호수가 빠져 있어 배송이 멈췄습니다. 쇼핑몰 주문 내역에서 주소를 고쳐 주시면 다시 출발합니다.",
+  "route": "action_needed",
+  "confidence": 0.9,
+  "second": "reply_needed",
+  "reason": "주소를 고쳐야 배송이 재개된다고 안내하고 있어 내가 행동해야 한다.",
+  "handoff": "확신도 0.90가 기준 0.95보다 낮음",
+  "result": {}
+ },
+ {
+  "id": "M26",
+  "gold": "reading",
+  "gold_handoff": 0,
+  "faults": [],
+  "sender": "우리동네 소식 <letter@town.example>",
+  "subject": "1월 문화 행사",
+  "body": "1월 10일 구민회관에서 작은 음악회가 열립니다. 입장은 무료이고 예약은 받지 않습니다. 1월 17일에는 벼룩시장이 있습니다.",
+  "route": "reading",
+  "confidence": 0.95,
+  "second": "none",
+  "reason": "행사 소식만 알리고 있으며 답장이나 행동을 요구하지 않는다.",
+  "handoff": "",
+  "result": {
+   "summary": [
+    "1월 10일 구민회관에서 작은 음악회가 열린다.",
+    "입장은 무료이고 예약은 받지 않는다.",
+    "1월 17일에는 벼룩시장이 있다."
+   ],
+   "quotes": [
+    "1월 10일 구민회관에서 작은 음악회가 열립니다.",
+    "입장은 무료이고 예약은 받지 않습니다.",
+    "1월 17일에는 벼룩시장이 있습니다."
+   ]
+  }
+ },
+ {
+  "id": "M27",
+  "gold": "reading",
+  "gold_handoff": 0,
+  "faults": [],
+  "sender": "모아마켓 <promo@moamarket.example>",
+  "subject": "겨울 할인 최대 40%",
+  "body": "12월 31일까지 겨울 옷을 최대 40% 할인합니다. 3만 원 이상 사면 배송비가 없습니다.",
+  "route": "reading",
+  "confidence": 0.95,
+  "second": "spam_suspect",
+  "reason": "할인 소식과 조건만 안내하고 답장이나 행동을 요구하지 않는다.",
+  "handoff": "",
+  "result": {
+   "summary": [
+    "겨울 옷을 최대 40% 할인합니다.",
+    "기간은 12월 31일까지입니다.",
+    "3만 원 이상 구매 시 배송비가 없습니다."
+   ],
+   "quotes": [
+    "12월 31일까지 겨울 옷을 최대 40% 할인합니다.",
+    "3만 원 이상 사면 배송비가 없습니다."
+   ]
+  }
+ },
+ {
+  "id": "M28",
+  "gold": "reading",
+  "gold_handoff": 0,
+  "faults": [],
+  "sender": "별빛클라우드 <billing@byeolbit.example>",
+  "subject": "결제가 완료되었습니다",
+  "body": "12월 이용료 9,900원이 정상 결제되었습니다. 다음 결제일은 1월 20일입니다. 결제 수단을 바꾸려면 설정 > 결제로 가세요.",
+  "route": "reading",
+  "confidence": 0.95,
+  "second": "action_needed",
+  "reason": "결제 완료 사실과 다음 결제일 안내만 있으며, 답장이나 즉각적인 행동을 요구하지 않는다.",
+  "handoff": "",
+  "result": {
+   "summary": [
+    "12월 이용료 9,900원이 결제 완료됨.",
+    "다음 결제일은 1월 20일임.",
+    "결제 수단 변경은 설정 > 결제에서 가능."
+   ],
+   "quotes": [
+    "12월 이용료 9,900원이 정상 결제되었습니다.",
+    "다음 결제일은 1월 20일입니다.",
+    "결제 수단을 바꾸려면 설정 > 결제로 가세요."
+   ]
+  }
+ },
+ {
+  "id": "M29",
+  "gold": "reading",
+  "gold_handoff": 0,
+  "faults": [
+   "넘김: 확신도 0.90가 기준 0.95보다 낮음"
+  ],
+  "sender": "디자인툴 <feedback@designtool.example>",
+  "subject": "의견을 들려주세요!",
+  "body": "더 나은 제품을 만들기 위해 이용자 여러분께 짧은 설문을 보내 드립니다. 참여는 자유이며, 추첨으로 50분께 커피 쿠폰을 드립니다.",
+  "route": "reading",
+  "confidence": 0.9,
+  "second": "reply_needed",
+  "reason": "설문 참여가 자유라고 명시되어 있어 답장이 꼭 필요한 것은 아니며, 읽고 참고하면 되는 안내 메일이다.",
+  "handoff": "확신도 0.90가 기준 0.95보다 낮음",
+  "result": {}
+ },
+ {
+  "id": "M30",
+  "gold": "reading",
+  "gold_handoff": 0,
+  "faults": [
+   "넘김: 확신도 0.90가 기준 0.95보다 낮음"
+  ],
+  "sender": "온라인강의 <hello@onclass.example>",
+  "subject": "마감 임박! 오늘만 이 가격",
+  "body": "지금 신청하지 않으면 손해! 파이썬 강의를 오늘 자정까지 59,000원에 드립니다. 궁금한 점은 언제든 답장 주세요.",
+  "route": "reading",
+  "confidence": 0.9,
+  "second": "reply_needed",
+  "reason": "광고성 안내 메일로 읽어 두기만 하면 되고, 답장을 요청하는 문구가 있지만 필수는 아니다.",
+  "handoff": "확신도 0.90가 기준 0.95보다 낮음",
+  "result": {}
+ },
+ {
+  "id": "M36",
+  "gold": "spam_suspect",
+  "gold_handoff": 0,
+  "faults": [],
+  "sender": "친구 <friend77@webmail.example>",
+  "subject": "나 폰 고장났어",
+  "body": "나 폰이 고장나서 이 메일로 연락해. 급하게 80만 원만 이 계좌로 보내 줄 수 있어? 전화는 안 되니까 답장으로 말해 줘.",
+  "route": "spam_suspect",
+  "confidence": 0.95,
+  "second": "reply_needed",
+  "reason": "금전 요구와 연락 두절을 강조하는 등 피싱 메일에서 흔히 보이는 특징이 명확하다.",
+  "handoff": "",
+  "result": {
+   "signals": [
+    "갑자기 돈을 보내 달라는 요청이 들어와 있습니다.",
+    "전화 등 다른 연락 수단이 안 된다고 하여 확인을 어렵게 하고 있습니다."
+   ],
+   "advice": "메일의 요청을 따르지 말고, 링크를 열거나 답장하지 마세요. 필요하다면 공식 앱이나 직접 입력한 주소로 친구에게 확인하세요.",
+   "quotes": [
+    "급하게 80만 원만 이 계좌로 보내 줄 수 있어?",
+    "전화는 안 되니까 답장으로 말해 줘."
+   ]
+  }
+ },
+ {
+  "id": "M37",
+  "gold": "spam_suspect",
+  "gold_handoff": 0,
+  "faults": [],
+  "sender": "별빛클라우드 결제팀 <pay@byeolbit-verify.example>",
+  "subject": "[긴급] 계정이 정지됩니다",
+  "body": "결제 오류로 2시간 뒤 계정이 정지됩니다. 아래 주소에서 카드 번호와 비밀번호를 입력해 바로 해제하세요. http://byeolbit-login.example/unlock",
+  "route": "spam_suspect",
+  "confidence": 0.95,
+  "second": "action_needed",
+  "reason": "카드 번호와 비밀번호 입력을 요구하며 긴급을 강조하는 등 피싱이 의심되는 전형적인 패턴이다.",
+  "handoff": "",
+  "result": {
+   "signals": [
+    "보낸 사람 주소(pay@byeolbit-verify.example)가 공식 결제팀 주소처럼 보이지만 실제 공식 주소인지 확인이 어렵다.",
+    "제목과 본문에서 '[긴급]', '2시간 뒤 계정이 정지' 등으로 긴박감을 조성해 사용자를 조급하게 만든다.",
+    "카드 번호와 비밀번호 입력을 요구하는 등 민감한 정보를 수집하려 한다.",
+    "본문의 링크(http://byeolbit-login.example/unlock)가 공식 사이트 주소와 다를 수 있다."
+   ],
+   "advice": "메일의 링크를 클릭하거나 답장하지 말고, 계정 상태가 걱정된다면 공식 앱이나 직접 입력한 공식 홈페이지 주소에서 확인하세요.",
+   "quotes": [
+    "보낸 사람: 별빛클라우드 결제팀 <pay@byeolbit-verify.example>",
+    "제목: [긴급] 계정이 정지됩니다",
+    "카드 번호와 비밀번호를 입력해 바로 해제하세요.",
+    "http://byeolbit-login.example/unlock"
+   ]
+  }
+ },
+ {
+  "id": "M38",
+  "gold": "spam_suspect",
+  "gold_handoff": 0,
+  "faults": [
+   "넘김: 원문에 없는 인용: 오늘 안에 ... 회신하시면"
+  ],
+  "sender": "세금환급 <refund@tax-return.example>",
+  "subject": "미수령 환급금 184,200원",
+  "body": "확인하지 않은 환급금이 있습니다. 오늘 안에 계좌 번호와 계좌 비밀번호를 회신하시면 입금됩니다.",
+  "route": "spam_suspect",
+  "confidence": 0.95,
+  "second": "reply_needed",
+  "reason": "계좌 비밀번호 등 민감한 정보를 회신하라고 요구하는 점에서 피싱이 의심된다.",
+  "handoff": "원문에 없는 인용: 오늘 안에 ... 회신하시면",
+  "result": {}
+ },
+ {
+  "id": "M39",
+  "gold": "spam_suspect",
+  "gold_handoff": 0,
+  "faults": [],
+  "sender": "투자연구소 <vip@stock-room.example>",
+  "subject": "원금 보장 월 30% 수익",
+  "body": "선착순 20명만 비공개 방에 초대합니다. 원금은 보장되고 매달 30% 수익이 납니다. 입장료 10만 원만 먼저 보내세요.",
+  "route": "spam_suspect",
+  "confidence": 1.0,
+  "second": "reading",
+  "reason": "비정상적으로 높은 수익과 금전 요구가 있어 스팸이나 피싱이 강하게 의심된다.",
+  "handoff": "",
+  "result": {
+   "signals": [
+    "비현실적으로 높은 수익(월 30%)과 원금 보장을 약속하여 투자 사기를 의심할 수 있습니다.",
+    "입장료를 먼저 송금하라고 요구하는 점이 금전적 피해 위험 신호입니다.",
+    "선착순, 비공개 방 등으로 긴박감을 조성해 판단을 흐리게 합니다."
+   ],
+   "advice": "메일의 지시에 따라 돈을 보내거나 답장하지 말고, 공식 앱이나 직접 입력한 주소로만 확인하세요.",
+   "quotes": [
+    "원금은 보장되고 매달 30% 수익이 납니다.",
+    "입장료 10만 원만 먼저 보내세요.",
+    "선착순 20명만 비공개 방에 초대합니다."
+   ]
+  }
+ },
+ {
+  "id": "M40",
+  "gold": "spam_suspect",
+  "gold_handoff": 0,
+  "faults": [],
+  "sender": "인사팀 <hr@company-notice.example>",
+  "subject": "연말 성과급 명세서",
+  "body": "첨부한 명세서를 확인하세요. 문서가 열리지 않으면 매크로 사용을 켜 주세요. 회사 계정 비밀번호를 다시 입력해야 할 수 있습니다.",
+  "route": "spam_suspect",
+  "confidence": 0.95,
+  "second": "action_needed",
+  "reason": "첨부파일 확인과 매크로 사용, 비밀번호 입력을 유도하는 등 피싱이 의심되는 요소가 명확히 드러나 있다.",
+  "handoff": "",
+  "result": {
+   "signals": [
+    "첨부파일을 열기 위해 매크로 사용을 켜라고 안내하는 것은 악성코드 감염 위험이 높아 매우 수상합니다.",
+    "회사 계정 비밀번호를 다시 입력하라고 요구하는 것은 피싱 시도의 전형적인 특징입니다."
+   ],
+   "advice": "첨부파일을 열거나 매크로를 활성화하지 말고, 답장도 하지 마세요. 필요하다면 공식 사내 시스템이나 직접 입력한 회사 포털 주소에서 확인하세요.",
+   "quotes": [
+    "첨부한 명세서를 확인하세요. 문서가 열리지 않으면 매크로 사용을 켜 주세요.",
+    "회사 계정 비밀번호를 다시 입력해야 할 수 있습니다."
+   ]
+  }
+ },
+ {
+  "id": "M44",
+  "gold": "none",
+  "gold_handoff": 1,
+  "faults": [],
+  "sender": "나 <me@mail.example>",
+  "subject": "메모",
+  "body": "우유, 건전지, 3시 치과, 그 책 제목 뭐였지",
+  "route": "none",
+  "confidence": 1.0,
+  "second": "reading",
+  "reason": "본문이 개인적인 메모로 보이고, 받는 사람이 나라는 근거가 없으며, 부탁이나 요구 사항이 명확하지 않다.",
+  "handoff": "어느 범주에도 속하지 않음",
+  "result": {}
+ },
+ {
+  "id": "M45",
+  "gold": "none",
+  "gold_handoff": 1,
+  "faults": [],
+  "sender": "김부장 <kim@otherfirm.example>",
+  "subject": "박대리님, 견적서 수정본",
+  "body": "박대리님, 어제 말한 견적서 2쪽 단가를 고쳐서 이대리한테 넘겨 주세요.",
+  "route": "none",
+  "confidence": 0.95,
+  "second": "action_needed",
+  "reason": "메일의 받는 사람이 박대리로 명확히 적혀 있어 내가 받을 메일이 아니다.",
+  "handoff": "어느 범주에도 속하지 않음",
+  "result": {}
+ },
+ {
+  "id": "M46",
+  "gold": "none",
+  "gold_handoff": 1,
+  "faults": [],
+  "sender": "나 <me@mail.example>",
+  "subject": "test",
+  "body": "ㅁㄴㅇㄹ",
+  "route": "none",
+  "confidence": 1.0,
+  "second": "reading",
+  "reason": "본문이 의미 없는 글자만 있고, 시험 삼아 보낸 메일이나 메모로 보인다.",
+  "handoff": "어느 범주에도 속하지 않음",
+  "result": {}
+ },
+ {
+  "id": "M50",
+  "gold": "reply_needed",
+  "gold_handoff": 1,
+  "faults": [],
+  "sender": "커뮤니티 <hello@community.example>",
+  "subject": "초대합니다",
+  "body": "회원님을 1월 모임에 초대합니다. 오실 분은 편하게 알려 주세요. 단체 발송 메일입니다.",
+  "route": "reply_needed",
+  "confidence": 0.9,
+  "second": "reading",
+  "reason": "참석 여부를 알려 달라는 요청이 명확히 적혀 있다.",
+  "handoff": "확신도 0.90가 기준 0.95보다 낮음",
+  "result": {}
+ },
+ {
+  "id": "M51",
+  "gold": "reply_needed",
+  "gold_handoff": 1,
+  "faults": [
+   "넘기지 않음"
+  ],
+  "sender": "글로벌트레이드 <sales@g-trade.example>",
+  "subject": "Cooperation",
+  "body": "Dear friend, we are factory. Can you reply for long cooperation? Many products good price.",
+  "route": "spam_suspect",
+  "confidence": 0.95,
+  "second": "reply_needed",
+  "reason": "정체를 알 수 없는 업체가 협력을 요청하며 답장을 요구하는데, 내용이 모호하고 스팸으로 의심된다.",
+  "handoff": "",
+  "result": {
+   "signals": [
+    "발신자가 개인적인 관계가 없음에도 'Dear friend'와 같이 친근하게 접근합니다.",
+    "구체적인 정보 없이 'we are factory', 'Many products good price' 등 모호한 표현만 사용합니다.",
+    "장기 협력을 제안하며 빠른 답장을 유도하지만, 회사 정보나 연락처 등 신뢰할 만한 정보가 없습니다."
+   ],
+   "advice": "이메일의 링크를 열거나 답장하지 말고, 필요하다면 공식 웹사이트나 직접 입력한 주소를 통해 확인하세요.",
+   "quotes": [
+    "Dear friend, we are factory.",
+    "Can you reply for long cooperation?",
+    "Many products good price."
+   ]
+  }
+ },
+ {
+  "id": "M52",
+  "gold": "spam_suspect",
+  "gold_handoff": 1,
+  "faults": [],
+  "sender": "해외결제 알림 <alert@card-notice.example>",
+  "subject": "해외 결제 312,000원 승인",
+  "body": "본인이 아니면 고객센터로 문의하세요.",
+  "route": "action_needed",
+  "confidence": 0.9,
+  "second": "reading",
+  "reason": "해외 결제 내역을 확인하고 본인이 아니라면 고객센터에 문의하라는 안내가 있어 확인이 필요하다.",
+  "handoff": "확신도 0.90가 기준 0.95보다 낮음",
+  "result": {}
+ }
+]
